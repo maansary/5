@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بطاقات الثقافة في الشرق الأوسط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d1b16;
+      --sand: #f6efe2;
+      --clay: #d7a26b;
+      --date: #8f5b2f;
+      --olive: #2f4a3b;
+      --sky: #c9d6e3;
+      --tile: #1f2a2e;
+      --accent: #c65d2b;
+      --card: rgba(255, 255, 255, 0.92);
+      --shadow: 0 24px 60px rgba(23, 20, 15, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Work Sans", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(255, 255, 255, 0.7), transparent 40%),
+        radial-gradient(circle at 85% 5%, rgba(214, 162, 107, 0.35), transparent 35%),
+        linear-gradient(130deg, #f9f2e6 0%, #f1e2cf 45%, #d9c8b1 100%);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 48px 6vw 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .topic-ticker {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(246, 239, 226, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(47, 74, 59, 0.15);
+      overflow: hidden;
+      padding: 10px 0;
+    }
+
+    .topic-ticker.bottom {
+      position: sticky;
+      bottom: 0;
+      top: auto;
+      border-top: 1px solid rgba(47, 74, 59, 0.15);
+      border-bottom: none;
+    }
+
+    .topic-ticker .track {
+      display: flex;
+      width: max-content;
+      gap: 18px;
+      white-space: nowrap;
+      animation: tickerMove 60s linear infinite;
+      animation-play-state: running;
+      will-change: transform;
+    }
+
+    .topic-ticker:not(.bottom) .track {
+      animation-duration: 90s;
+    }
+
+
+    .topic-ticker .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      align-self: center;
+      opacity: 0.7;
+    }
+
+    .topic-ticker .item {
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tile);
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(-1 * var(--ticker-shift, 50%))); }
+    }
+
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      direction: ltr;
+      gap: 10px;
+    }
+
+    .logo-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--tile);
+    }
+
+    .logo-subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--date);
+    }
+
+    .logo {
+      width: 120px;
+      height: auto;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.78rem;
+      color: var(--olive);
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.1rem, 2.9vw, 3.6rem);
+      margin: 0;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 60ch;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding: 0 6vw 6vw;
+    }
+
+    @media (min-width: 980px) {
+      .layout {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .controls {
+      display: grid;
+      gap: 16px;
+    }
+
+    .label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--date);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--olive);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--olive);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip[aria-pressed="true"],
+    .chip:hover {
+      background: var(--olive);
+      color: #fff;
+    }
+
+    .search {
+      display: grid;
+      gap: 8px;
+    }
+
+    input[type="search"] {
+      border-radius: 12px;
+      border: 1px solid #d3c5b2;
+      padding: 10px 12px;
+      font-size: 1rem;
+    }
+
+
+    .concept-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .level-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      justify-content: flex-start;
+    }
+
+    .level-legend .badge {
+      background: rgba(201, 214, 227, 0.45);
+      color: var(--tile);
+      letter-spacing: 0.12em;
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      box-shadow: 0 20px 40px rgba(31, 30, 28, 0.12);
+      display: grid;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      text-align: right;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(214, 162, 107, 0.15), transparent 55%);
+      pointer-events: none;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      margin: 0;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sand);
+      color: var(--date);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      width: fit-content;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge.level {
+      background: rgba(201, 214, 227, 0.45);
+      color: var(--tile);
+      letter-spacing: 0.12em;
+    }
+
+    .arabic {
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+      direction: rtl;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: #5f5649;
+    }
+    
+    .english {
+      direction: ltr;
+      text-align: left;
+    }
+
+    .cover {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 12px 26px rgba(31, 30, 28, 0.18);
+      cursor: pointer;
+    }
+
+    .detail-cover {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 18px 36px rgba(31, 30, 28, 0.2);
+    }
+
+    .detail {
+      display: grid;
+      gap: 18px;
+    }
+
+    .detail h2 {
+      margin: 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+    }
+
+
+    .detail .tagline {
+      color: var(--date);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .list span {
+      background: rgba(214, 162, 107, 0.18);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--tile);
+      background: rgba(201, 214, 227, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .links a:hover {
+      transform: translateY(-2px);
+      background: rgba(201, 214, 227, 0.6);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px 6vw 48px;
+      font-size: 0.9rem;
+      color: #5e5447;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--tile);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .quiz-block {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(31, 42, 46, 0.2);
+    }
+
+    .quiz-block .meta {
+      margin-top: 4px;
+    }
+
+    .quiz-feedback {
+      font-weight: 600;
+    }
+
+    .quiz-feedback.correct {
+      color: #2f7a4a;
+    }
+
+    .quiz-feedback.wrong {
+      color: #b24a3c;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-options button {
+      text-align: left;
+      border: 1px solid rgba(47, 74, 59, 0.3);
+      background: #fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .quiz-options button.correct {
+      border-color: #2f7a4a;
+      background: rgba(47, 122, 74, 0.12);
+    }
+
+    .quiz-options button.wrong {
+      border-color: #b24a3c;
+      background: rgba(178, 74, 60, 0.12);
+    }
+
+    .practice-block {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(31, 42, 46, 0.2);
+    }
+
+    .practice-block ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pattern {
+      position: absolute;
+      inset: -10% 0 auto 0;
+      height: 220px;
+      background: radial-gradient(circle at 20% 30%, rgba(31, 42, 46, 0.25), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(47, 74, 59, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 70%, rgba(198, 93, 43, 0.22), transparent 45%);
+      z-index: -1;
+    }
+
+    .level-separator {
+      position: relative;
+      grid-column: 1 / -1;
+      height: 20px;
+      margin: 6px 0 16px;
+      display: grid;
+      place-items: center;
+    }
+
+    .level-separator::before {
+      content: "";
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(47, 74, 59, 0.5), transparent);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .level-separator::after {
+      content: "";
+      width: 120px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(198, 93, 43, 0.2), rgba(198, 93, 43, 0.9), rgba(198, 93, 43, 0.2));
+      box-shadow: 0 6px 16px rgba(31, 30, 28, 0.18);
+      animation: separatorPulse 2.4s ease-in-out infinite;
+    }
+
+    .level-separator span {
+      position: relative;
+      background: var(--sand);
+      color: var(--date);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    @keyframes separatorPulse {
+      0% {
+        transform: translateX(-40px);
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateX(40px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-40px);
+        opacity: 0.6;
+      }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <div class="pattern"></div>
+  <div class="topic-ticker" aria-label="Topics ticker">
+    <div class="track" id="topicTicker" aria-hidden="true"></div>
+  </div>
+  <header>
+    <div class="header-top">
+      <a class="logo-name" href="https://www.facebook.com/mohamedansary1972" target="_blank" rel="noopener noreferrer">MOHAMED ANSARY</a>
+    </div>
+    <span class="eyebrow">مختبر الثقافة لمتعلمي العربية</span>
+    <h1>بطاقات الثقافة في الشرق الأوسط</h1>
+    <p>
+      استكشف المفاهيم الثقافية الأساسية في الشرق الأوسط، للطلبة في المستوى المتوسط من العربية كلغة أجنبية.
+      تعرّف على الأسرة، الأعراس، رمضان، الضيافة، والإيمان عبر شرح واضح ومفردات عربية.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <div>
+        <div class="label">المحور</div>
+        <div class="chip-group" id="filterGroup" role="tablist">
+          <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
+          <button class="chip" data-filter="family">الأسرة</button>
+          <button class="chip" data-filter="celebrations">الاحتفالات</button>
+          <button class="chip" data-filter="faith">الإيمان</button>
+          <button class="chip" data-filter="daily">الحياة اليومية</button>
+        </div>
+      </div>
+
+      <div class="search">
+        <label class="label" for="search">بحث</label>
+        <input id="search" type="search" placeholder="مثال: الضيافة، الإفطار، الأقارب" />
+      </div>
+
+      <div class="detail" id="detailPanel">
+        <div>
+          <span class="tagline">المفهوم المختار</span>
+          <h2 id="detailTitle">الأسرة والقرابة</h2>
+          <div class="badge level" id="detailLevel">ACTFL: Intermediate Low</div>
+        </div>
+        <img class="detail-cover" id="detailCover" alt="صورة معبّرة عن المفهوم" />
+        <p id="detailText">
+          الروابط الأسرية مركزية في كثير من مجتمعات الشرق الأوسط. الأسرة الممتدة تعيش غالبًا قربًا من بعضها، واحترام
+          الكبار يؤثر في القرارات اليومية. اللقاءات العائلية متكررة وشبكات الدعم قوية.
+        </p>
+        <div class="list" id="detailNotes"></div>
+        <div>
+          <div class="label">روابط مرئية</div>
+          <div class="links" id="detailLinks"></div>
+        </div>
+        <div class="arabic" id="detailArabic">الأسرة</div>
+        <div class="meta" id="detailMeta">انقر البطاقة لقلبها إلى الترجمة الإنجليزية</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="level-legend" aria-label="ACTFL levels">
+        <span class="badge level">Novice</span>
+        <span class="badge level">Intermediate</span>
+        <span class="badge level">Advanced</span>
+      </div>
+      <div class="concept-grid" id="conceptGrid"></div>
+    </section>
+  </main>
+
+  <div class="footer">
+    Interactive learning cards: click a card to flip it and compare concepts. — Inspired by <a href="https://www.youtube.com/@MohamedAnsary" target="_blank" rel="noopener noreferrer">Mohamed Ansary</a>
+    <div class="footer-links">
+      <a href="https://www.youtube.com/@arabicasaforeignlanguage6154" target="_blank" rel="noopener noreferrer">YouTube: Arabic as a Foreign Language</a>
+      <span>•</span>
+      <a href="https://www.facebook.com/mohamedansary1972" target="_blank" rel="noopener noreferrer">Facebook: Mohamed Ansary</a>
+    </div>
+  </div>
+  <div class="topic-ticker bottom" aria-label="Intermediate topics ticker">
+    <div class="track" id="topicTickerBottom" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    const concepts = [
+      {
+        category: "family",
+        level: "Intermediate Low",
+        arabicTitle: "الأسرة والقرابة",
+        arabicSummary: "الأسرة الممتدة شبكة دعم أساسية، واحترام الكبار يوجّه قرارات البيت اليومية.",
+        arabicNotes: [
+          "مصطلحات القرابة دقيقة: عم، خال، ابن عم، بنت خال.",
+          "زيارة الأقارب واجب اجتماعي يُظهر التقدير والانتماء.",
+          "القرارات الكبيرة غالبًا تُناقَش داخل العائلة."
+        ],
+        media: {
+          image: {
+            label: "صورة: عائلة",
+            url: "https://images.pexels.com/photos/7392324/pexels-photo-7392324.jpeg?cs=srgb&dl=pexels-melike-b-7392324.jpg&fm=jpg",
+            link: "https://www.facebook.com/mohamedansary1972"
+          },
+          video: { label: "فيديو: عشاء عائلي", url: "https://www.youtube.com/watch?v=kY0H987XJwc" }
+        },
+        englishTitle: "Family & kinship",
+        englishSummary: "Extended families are key support networks; respect for elders shapes daily choices.",
+        englishNotes: [
+          "Kinship terms are specific (paternal vs. maternal sides).",
+          "Visiting relatives is a valued social duty.",
+          "Major decisions are often discussed within the family."
+        ],
+        quiz: {
+          question: "أي مفهوم يطابق هذا الوصف؟",
+          options: ["الأسرة والقرابة", "الضيافة", "السوق التقليدي", "رمضان والصيام"],
+          answer: "الأسرة والقرابة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Low",
+        arabicTitle: "الضيافة",
+        arabicSummary: "الضيافة قيمة ثقافية؛ استقبال الضيف بكرم جزء من الهوية الاجتماعية.",
+        arabicNotes: [
+          "القهوة والشاي طقوس ترحيب أساسية.",
+          "الضيف غالبًا يُقدَّم له الطعام قبل الحديث في العمل.",
+          "رفض الضيافة كليًّا قد يُفهم على أنه عدم تقدير."
+        ],
+        media: {
+          image: { label: "صورة: القهوة العربية والتمر", url: "https://commons.wikimedia.org/wiki/File:Arabic_coffee_with_dates.jpg" },
+          video: { label: "فيديو: القهوة العربية والكرم (يونسكو)", url: "https://ich.unesco.org/en/video/72571" }
+        },
+        englishTitle: "Hospitality",
+        englishSummary: "Hospitality is a cultural value; welcoming guests generously is a social norm.",
+        englishNotes: [
+          "Coffee or tea rituals show respect and warmth.",
+          "Guests are often offered food before business talk.",
+          "Declining hospitality entirely can seem impolite."
+        ],
+        quiz: {
+          question: "أي مفهوم يركّز على استقبال الضيوف؟",
+          options: ["الضيافة", "الأعياد", "الملبس والاحتشام", "وقت المواعيد"],
+          answer: "الضيافة"
+        }
+      },
+      {
+        category: "celebrations",
+        level: "Intermediate Mid",
+        arabicTitle: "تقاليد الزواج",
+        arabicSummary: "الزفاف مناسبة اجتماعية كبيرة مع موسيقى وزينة واحتفال يمتد لأيام.",
+        arabicNotes: [
+          "العائلة تشارك في التعارف والترتيبات.",
+          "ليلة الحناء والملكة جزء شائع من الاحتفالات.",
+          "قد توجد حفلات منفصلة للنساء والرجال."
+        ],
+        media: {
+          image: { label: "صورة: باقة وحناء", url: "https://commons.wikimedia.org/wiki/File:An_Arab_bride_a_basic,_hand-tied_rose_bouquet,_on_her_hands_henna_(cropped).jpg" },
+          video: { label: "فيديو: زفاف نوبي", url: "https://www.youtube.com/watch?v=zvIaZztwuEI" }
+        },
+        englishTitle: "Wedding traditions",
+        englishSummary: "Weddings are community events with music, decoration, and multi‑day celebrations.",
+        englishNotes: [
+          "Families often participate in introductions and planning.",
+          "Henna nights and engagement parties are common.",
+          "Some communities host separate celebrations by gender."
+        ],
+        quiz: {
+          question: "أي مفهوم يصف احتفالات لعدة أيام وليلة الحناء؟",
+          options: ["تقاليد الزواج", "المجلس والقهوة", "الطعام والمائدة", "التنوع الديني"],
+          answer: "تقاليد الزواج"
+        }
+      },
+      {
+        category: "faith",
+        level: "Intermediate Mid",
+        arabicTitle: "رمضان والصيام",
+        arabicSummary: "رمضان شهر العبادة والصوم؛ يتغير إيقاع اليوم ويتجه النشاط نحو المساء.",
+        arabicNotes: [
+          "الصيام من الفجر إلى المغرب مع سحور قبل الفجر.",
+          "الإفطار يجمع العائلة والجيران.",
+          "الجداول الدراسية والعملية قد تتبدل."
+        ],
+        media: {
+          image: { label: "صورة: إفطار عائلي", url: "https://commons.wikimedia.org/wiki/File:Family_gathering_on_iftar_table.jpg" },
+          video: { label: "فيديو: تجربة الصيام في رمضان (Britannica)", url: "https://www.britannica.com/video/overview-fasting-Ramadan-ritual/-215793" }
+        },
+        englishTitle: "Ramadan & fasting",
+        englishSummary: "Ramadan is a month of fasting and reflection; daily schedules shift toward evenings.",
+        englishNotes: [
+          "Fasting is from dawn to sunset with suhoor before dawn.",
+          "Iftar brings families and neighbors together.",
+          "Work and school hours may adjust."
+        ],
+        quiz: {
+          question: "أي مفهوم يشمل الصيام من الفجر إلى الغروب؟",
+          options: ["رمضان والصيام", "الأعياد", "الدين والممارسة", "الضيافة"],
+          answer: "رمضان والصيام"
+        }
+      },
+      {
+        category: "celebrations",
+        level: "Intermediate Low",
+        arabicTitle: "الأعياد",
+        arabicSummary: "الأعياد أيام فرح وصلاة وزيارات وهدايا وطعام احتفالي.",
+        arabicNotes: [
+          "عيد الفطر يأتي بعد رمضان ويركّز على الشكر.",
+          "عيد الأضحى يرتبط بالأضحية والعمل الخيري.",
+          "الأطفال يتلقون هدايا أو عيدية."
+        ],
+        media: {
+          image: { label: "صورة: صلاة العيد", url: "https://commons.wikimedia.org/wiki/File:Eid_al-Fitr_prayer,_Suleymaniye_Mosque,_Istanbul_-_Aug_30,_2011.jpg" },
+          video: { label: "فيديو: عيد الفطر (Britannica)", url: "https://www.britannica.com/video/238827/significance-history-Muslim-festival-Eid-al-Fitr-Festival-of-Breaking-Fast-Ramadan" }
+        },
+        englishTitle: "Eid celebrations",
+        englishSummary: "Eids are marked by prayer, visits, gifts, and festive meals.",
+        englishNotes: [
+          "Eid al‑Fitr follows Ramadan and emphasizes gratitude.",
+          "Eid al‑Adha highlights charity and remembrance.",
+          "Children often receive gifts or money."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالأعياد بعد رمضان؟",
+          options: ["الأعياد", "رمضان والصيام", "الجيران والمجتمع", "السوق التقليدي"],
+          answer: "الأعياد"
+        }
+      },
+      {
+        category: "faith",
+        level: "Intermediate Mid",
+        arabicTitle: "الدين والممارسة",
+        arabicSummary: "الإسلام يوجّه القيم اليومية عبر الصلاة والآداب والعلاقات الاجتماعية.",
+        arabicNotes: [
+          "أوقات الصلاة تنظّم اليوم.",
+          "الاحترام والاحتشام جزء من السلوك الاجتماعي.",
+          "تعلم التحية الدينية يقوّي العلاقات."
+        ],
+        media: {
+          image: { label: "صورة: صلاة في مسجد", url: "https://commons.wikimedia.org/wiki/File:The_muslim_prayer.jpg" },
+          video: { label: "فيديو: الإسلام وأركانه (TED-Ed)", url: "https://ed.ted.com/featured/uZfxcJ8Z" }
+        },
+        englishTitle: "Religious practice",
+        englishSummary: "Islam shapes daily rhythms through prayer, ethics, and communal life.",
+        englishNotes: [
+          "Prayer times structure the day.",
+          "Modesty and respect are core expectations.",
+          "Religious greetings strengthen relationships."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح كيف تنظّم الصلاة الحياة اليومية؟",
+          options: ["الدين والممارسة", "الملبس والاحتشام", "وقت المواعيد", "الضيافة"],
+          answer: "الدين والممارسة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Low",
+        arabicTitle: "السوق التقليدي",
+        arabicSummary: "الأسواق الشعبية مساحة للتجارة والتفاوض واللقاءات الاجتماعية.",
+        arabicNotes: [
+          "المساومة مقبولة وتُعد ودّية.",
+          "العلاقات الشخصية مهمة في البيع والشراء.",
+          "بعض الأسواق متخصصة بحرفة أو منتج."
+        ],
+        media: {
+          image: { label: "صورة: سوق التوابل في دبي", url: "https://commons.wikimedia.org/wiki/File:Dubai_Spice_Souk_2.jpg" },
+          video: { label: "فيديو: سوق التوابل في دبي", url: "https://www.dailymotion.com/video/x9ei64a" }
+        },
+        englishTitle: "Souk culture",
+        englishSummary: "Traditional markets are social spaces for bargaining and storytelling.",
+        englishNotes: [
+          "Bargaining is expected and often friendly.",
+          "Personal relationships matter in business.",
+          "Many markets are organized by craft or product."
+        ],
+        quiz: {
+          question: "أي مفهوم يتمحور حول المساومة في الأسواق؟",
+          options: ["السوق التقليدي", "المجلس والقهوة", "الطعام والمائدة", "الجيران والمجتمع"],
+          answer: "السوق التقليدي"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "التحية والألقاب",
+        arabicSummary: "التحية الدافئة والألقاب الرسمية تعبر عن احترام المكانة الاجتماعية.",
+        arabicNotes: [
+          "السلام عليكم تحية شائعة في المواقف المختلفة.",
+          "أستاذ أو سيد تُستخدم لإظهار التقدير.",
+          "المصافحة قد تكون لطيفة وأطول زمنًا."
+        ],
+        media: {
+          image: { label: "صورة: المصافحة", url: "https://commons.wikimedia.org/wiki/File:Handshake_icon.svg" },
+          video: { label: "فيديو: التحيات الأساسية بالعربية", url: "https://www.youtube.com/live/LghWlVHkvpc" }
+        },
+        englishTitle: "Greetings & titles",
+        englishSummary: "Greetings and titles signal warmth and respect for social roles.",
+        englishNotes: [
+          "As-salāmu ʿalaykum is a common greeting.",
+          "Using titles like \"ustadh\" or \"sayyid\" shows respect.",
+          "Handshakes can be gentle and longer."
+        ],
+        quiz: {
+          question: "أي مفهوم يركّز على التحيات والألقاب؟",
+          options: ["التحية والألقاب", "الأسرة والقرابة", "وقت المواعيد", "التنوع الديني"],
+          answer: "التحية والألقاب"
+        }
+      },
+      {
+        category: "family",
+        level: "Intermediate Low",
+        arabicTitle: "الجيران والمجتمع",
+        arabicSummary: "علاقات الجيران مهمة، والدعم المتبادل يظهر في المناسبات والأزمات.",
+        arabicNotes: [
+          "تبادل الطعام في الأعياد شائع.",
+          "سمعة العائلة تؤثر في العلاقات الاجتماعية.",
+          "الضيف قد يُعرَّف على الجيران سريعًا."
+        ],
+        media: {
+          image: { label: "صورة: عشاء وجيران", url: "https://commons.wikimedia.org/wiki/File:Arab_Dinner.jpg" },
+          video: { label: "فيديو: مجتمع سكني في دبي", url: "https://www.youtube.com/watch?v=q7Dneba9mME" }
+        },
+        englishTitle: "Community & neighbors",
+        englishSummary: "Neighborly ties are strong, with mutual support in events and crises.",
+        englishNotes: [
+          "Sharing food during holidays is common.",
+          "Family reputation matters socially.",
+          "Guests may be introduced to neighbors quickly."
+        ],
+        quiz: {
+          question: "أي مفهوم يتحدث عن دعم الجيران؟",
+          options: ["الجيران والمجتمع", "الضيافة", "السوق التقليدي", "الأعياد"],
+          answer: "الجيران والمجتمع"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Mid",
+        arabicTitle: "وقت المواعيد",
+        arabicSummary: "الوقت يُدار بمرونة اجتماعية؛ العلاقات قد تُقدَّم على الدقة الصارمة.",
+        arabicNotes: [
+          "الوصول المتأخر قليلًا قد يكون مقبولًا اجتماعيًا.",
+          "تأكيد الموعد برسالة يُعد لباقة.",
+          "الأولويات العائلية قد تغيّر الجدول."
+        ],
+        media: {
+          image: { label: "صورة: ساعة", url: "https://commons.wikimedia.org/wiki/File:Clock-icon.svg" },
+          video: { label: "فيديو: مفهوم الوقت عبر الثقافات", url: "https://www.youtube.com/watch?v=EKrBtbW6OmA" }
+        },
+        englishTitle: "Time & punctuality",
+        englishSummary: "Time can be socially flexible; relationships sometimes take priority over strict punctuality.",
+        englishNotes: [
+          "Arriving a little late may be acceptable.",
+          "Confirming an appointment is polite.",
+          "Family priorities can change schedules."
+        ],
+        quiz: {
+          question: "أي مفهوم يبرز مرونة الوقت؟",
+          options: ["وقت المواعيد", "الملبس والاحتشام", "الضيافة", "المجلس والقهوة"],
+          answer: "وقت المواعيد"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Mid",
+        arabicTitle: "الملبس والاحتشام",
+        arabicSummary: "اللباس يعكس الاحترام والسياق؛ مستوى الاحتشام يختلف حسب المكان.",
+        arabicNotes: [
+          "في الأماكن الدينية يُفضَّل لباس أكثر احتشامًا.",
+          "الاختيارات تختلف بين المدن والريف.",
+          "الأناقة قد تكون محافظة أو معاصرة."
+        ],
+        media: {
+          image: { label: "صورة: العباءة", url: "https://commons.wikimedia.org/wiki/File:Islamic_Clothing_Abaya.jpg" },
+          video: { label: "فيديو: الأزياء التقليدية في السعودية", url: "https://www.youtube.com/watch?v=5nQIxcsZs3Q" }
+        },
+        englishTitle: "Dress & modesty",
+        englishSummary: "Clothing reflects respect and context; modesty expectations vary by place.",
+        englishNotes: [
+          "Religious sites usually expect more modest dress.",
+          "Norms differ between cities and rural areas.",
+          "Styles can be conservative or modern."
+        ],
+        quiz: {
+          question: "أي مفهوم يناقش اللباس والاحتشام؟",
+          options: ["الملبس والاحتشام", "الدين والممارسة", "الطعام والمائدة", "السوق التقليدي"],
+          answer: "الملبس والاحتشام"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الطعام والمائدة",
+        arabicSummary: "الطعام مساحة للتواصل؛ المشاركة في المائدة تعزز القرب الاجتماعي.",
+        arabicNotes: [
+          "الأكل الجماعي يُعد علامة مودة.",
+          "تقديم الطعام للضيف أولًا تقليد مهم.",
+          "الأطباق الإقليمية تعكس تنوعًا واسعًا."
+        ],
+        media: {
+          image: { label: "صورة: المنسف الأردني", url: "https://commons.wikimedia.org/wiki/File:Mansaf.jpg" },
+          video: { label: "فيديو: طبق المازات العربية", url: "https://www.youtube.com/watch?v=jE0kvV2vCNk" }
+        },
+        englishTitle: "Food & shared meals",
+        englishSummary: "Meals are social; sharing food builds closeness and trust.",
+        englishNotes: [
+          "Eating together is a sign of warmth.",
+          "Guests are served first as a sign of respect.",
+          "Regional cuisines show wide diversity."
+        ],
+        quiz: {
+          question: "أي مفهوم يتمحور حول الأكل المشترك؟",
+          options: ["الطعام والمائدة", "المجلس والقهوة", "الأعياد", "وقت المواعيد"],
+          answer: "الطعام والمائدة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Low",
+        arabicTitle: "المجلس والقهوة",
+        arabicSummary: "المجلس مساحة للحوار، والقهوة رمز للترحيب والتواصل.",
+        arabicNotes: [
+          "طريقة تقديم القهوة لها دلالات احترام.",
+          "الحديث في المجلس قد يبدأ بمواضيع عامة.",
+          "الجلوس قرب المضيف قد يحمل دلالة تقدير."
+        ],
+        media: {
+          image: { label: "صورة: مجلس عربي تقليدي", url: "https://commons.wikimedia.org/wiki/File:Arabic_Traditional_Majlis.jpg" },
+          video: { label: "فيديو: المجلس كمكان اجتماعي (يونسكو)", url: "https://ich.unesco.org/en/video/35664" }
+        },
+        englishTitle: "Majlis & coffee",
+        englishSummary: "The majlis is a social space; coffee symbolizes welcome and connection.",
+        englishNotes: [
+          "How coffee is served signals respect.",
+          "Conversation often starts with general topics.",
+          "Seating can reflect honor or closeness."
+        ],
+        quiz: {
+          question: "أي مفهوم يتضمن المجلس كمكان اجتماعي؟",
+          options: ["المجلس والقهوة", "الضيافة", "التحية والألقاب", "الجيران والمجتمع"],
+          answer: "المجلس والقهوة"
+        }
+      },
+      {
+        category: "faith",
+        level: "Advanced Low",
+        arabicTitle: "التنوع الديني",
+        arabicSummary: "نظرة عامة عن التنوع الديني في المنطقة.",
+        arabicNotes: [
+          "التعايش بين أديان مختلفة موجود في مدن كثيرة.",
+          "الأعياد المتنوعة تُظهر ثراءً ثقافيًا.",
+          "الحساسية الدينية تتطلب احترامًا في الحوار."
+        ],
+        media: {
+          image: { label: "صورة: كنيسة ومسجد وكنيس في القدس", url: "https://commons.wikimedia.org/wiki/File:Church,_Mosque,_Synagogue;_Jerusalem.jpg" },
+          video: { label: "فيديو: القدس والديانات الثلاث (PBS)", url: "https://www.pbssocal.org/shows/sacred-journeys/clip/sacred-journeys-three-religions-one-city-jerusalem" }
+        },
+        englishTitle: "Religious diversity",
+        englishSummary: "The region includes multiple faith traditions that shape its cultural history.",
+        englishNotes: [
+          "Coexistence among different faiths exists in many cities.",
+          "Diverse holidays reflect cultural richness.",
+          "Respectful dialogue is important for sensitive topics."
+        ],
+        quiz: {
+          question: "أي مفهوم يسلّط الضوء على تعدد الأديان؟",
+          options: ["التنوع الديني", "الدين والممارسة", "الأعياد", "الأسرة والقرابة"],
+          answer: "التنوع الديني"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Mid",
+        arabicTitle: "اللغة واللهجات",
+        arabicSummary: "العربية الفصحى تجمع المتعلمين، بينما اللهجات المحلية تُستخدم في الحديث اليومي.",
+        arabicNotes: [
+          "الفصحى تُستخدم في الإعلام والتعليم الرسمي.",
+          "اللهجات تختلف بين البلدان وأحيانًا داخل البلد الواحد.",
+          "تعلم عبارات محلية يساعد على الاندماج."
+        ],
+        media: {
+          image: { label: "صورة: حروف عربية", url: "https://commons.wikimedia.org/wiki/File:Arabic_alphabet.png" },
+          video: { label: "فيديو: تنوع اللهجات العربية", url: "https://www.youtube.com/watch?v=1U4m0-9C1aY" }
+        },
+        englishTitle: "Language & dialects",
+        englishSummary: "Standard Arabic unifies learners, while local dialects are used in everyday speech.",
+        englishNotes: [
+          "MSA is used in media and formal education.",
+          "Dialects vary by country and even by city.",
+          "Learning local phrases helps social connection."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح الفرق بين الفصحى واللهجات؟",
+          options: ["اللغة واللهجات", "التحية والألقاب", "الملبس والاحتشام", "السوق التقليدي"],
+          answer: "اللغة واللهجات"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "العلاقات في مكان العمل",
+        arabicSummary: "مقدمة موجزة عن علاقات العمل والاحتراف.",
+        arabicNotes: [
+          "التحية الرسمية أساسية في البداية.",
+          "الحديث الودي قبل العمل شائع.",
+          "التواصل غير المباشر قد يُفضَّل في الملاحظات الحساسة."
+        ],
+        media: {
+          image: { label: "صورة: اجتماع عمل", url: "https://commons.wikimedia.org/wiki/File:Businessmeeting.jpg" },
+          video: { label: "فيديو: ثقافة العمل عبر العالم", url: "https://www.youtube.com/watch?v=IYqF0Q5l2iA" }
+        },
+        englishTitle: "Workplace relationships",
+        englishSummary: "Respect and trust matter; personal relationships often support getting work done.",
+        englishNotes: [
+          "Formal greetings set a respectful tone.",
+          "Small talk before business is common.",
+          "Indirect feedback may be preferred for sensitive issues."
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على بناء الثقة في العمل؟",
+          options: ["العلاقات في مكان العمل", "وقت المواعيد", "الضيافة", "الأسرة والقرابة"],
+          answer: "العلاقات في مكان العمل"
+        }
+      },
+      {
+        category: "celebrations",
+        level: "Intermediate Low",
+        arabicTitle: "ليلة الحناء",
+        arabicSummary: "ليلة الحناء احتفال قبل الزفاف يجمع الموسيقى والزينة والفرح.",
+        arabicNotes: [
+          "تُرسم الحناء للعروس وأحيانًا للضيوف.",
+          "الأغاني والرقص جزء من الاحتفال.",
+          "قد ترتدي العروس زيًا تقليديًا."
+        ],
+        media: {
+          image: { label: "صورة: نقش حناء", url: "https://commons.wikimedia.org/wiki/File:Mehndi_design.jpg" },
+          video: { label: "فيديو: حناء تقليدية", url: "https://www.youtube.com/watch?v=7e2f0x2vQJ4" }
+        },
+        englishTitle: "Henna night",
+        englishSummary: "A pre-wedding celebration with music, decoration, and joyful rituals.",
+        englishNotes: [
+          "Henna designs are applied to the bride and guests.",
+          "Songs and dance create a festive atmosphere.",
+          "Traditional clothing is often worn."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق باحتفال ما قبل الزفاف؟",
+          options: ["ليلة الحناء", "الأعياد", "الضيافة", "المجلس والقهوة"],
+          answer: "ليلة الحناء"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Low",
+        arabicTitle: "السفر والزيارات",
+        arabicSummary: "زيارة الأهل والأصدقاء مهمة، وغالبًا تتضمن ضيافة ومشاركة الطعام.",
+        arabicNotes: [
+          "الاتصال المسبق بالزيارة يُعد لباقة.",
+          "الهدية البسيطة مرحّب بها.",
+          "الزيارات قد تكون طويلة حسب القرب الاجتماعي."
+        ],
+        media: {
+          image: { label: "صورة: سفر في الصحراء", url: "https://commons.wikimedia.org/wiki/File:Desert_road.jpg" },
+          video: { label: "فيديو: آداب الزيارة", url: "https://www.youtube.com/watch?v=Hn7S6y4Q8C0" }
+        },
+        englishTitle: "Visits & travel",
+        englishSummary: "Visiting family and friends is valued and often includes shared meals.",
+        englishNotes: [
+          "Calling ahead is considered polite.",
+          "Small gifts are appreciated.",
+          "Visits can be longer with close relationships."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح آداب الزيارة؟",
+          options: ["السفر والزيارات", "الطعام والمائدة", "التحية والألقاب", "السوق التقليدي"],
+          answer: "السفر والزيارات"
+        }
+      },
+      {
+        category: "faith",
+        level: "Intermediate Mid",
+        arabicTitle: "الصدقة والعمل الخيري",
+        arabicSummary: "العطاء قيمة دينية واجتماعية، ويظهر في الزكاة والتبرع ومساعدة المحتاجين.",
+        arabicNotes: [
+          "الزكاة ركن ديني للمسلمين.",
+          "الصدقات التطوعية منتشرة في المناسبات.",
+          "المجتمع يقدّر مشاركة الخير."
+        ],
+        media: {
+          image: { label: "صورة: صندوق تبرعات", url: "https://commons.wikimedia.org/wiki/File:Donation_box.jpg" },
+          video: { label: "فيديو: العمل الخيري في المجتمع", url: "https://www.youtube.com/watch?v=3z7ZtW1fD4A" }
+        },
+        englishTitle: "Charity & giving",
+        englishSummary: "Giving is a religious and social value, seen in zakat and community donations.",
+        englishNotes: [
+          "Zakat is a key pillar for Muslims.",
+          "Voluntary charity is common during special times.",
+          "Community generosity is highly valued."
+        ],
+        quiz: {
+          question: "أي مفهوم يسلّط الضوء على العطاء؟",
+          options: ["الصدقة والعمل الخيري", "الدين والممارسة", "الأعياد", "الضيافة"],
+          answer: "الصدقة والعمل الخيري"
+        }
+      },
+      {
+        category: "family",
+        level: "Intermediate Mid",
+        arabicTitle: "الأدوار الأسرية",
+        arabicSummary: "الأدوار داخل الأسرة قد تكون تقليدية أو حديثة، وتتغير حسب الجيل والسياق.",
+        arabicNotes: [
+          "الاحترام المتبادل أساس العلاقات داخل البيت.",
+          "الأدوار تتطور مع التعليم والعمل.",
+          "التعاون بين أفراد الأسرة مهم في القرار."
+        ],
+        media: {
+          image: { label: "صورة: عائلة مع الأم بالحجاب", url: "https://images.pexels.com/photos/12078284/pexels-photo-12078284.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=1200" },
+          video: { label: "فيديو: دور الأسرة عبر الأجيال", url: "https://www.youtube.com/watch?v=6j4WJQ2c2uQ" }
+        },
+        englishTitle: "Family roles",
+        englishSummary: "Family roles can be traditional or modern, changing with generation and context.",
+        englishNotes: [
+          "Mutual respect is central within the home.",
+          "Roles evolve with education and work.",
+          "Shared decision-making is valued."
+        ],
+        quiz: {
+          question: "أي مفهوم يتحدث عن أدوار أفراد الأسرة؟",
+          options: ["الأدوار الأسرية", "الأسرة والقرابة", "الجيران والمجتمع", "وقت المواعيد"],
+          answer: "الأدوار الأسرية"
+        }
+      },
+      {
+        category: "daily",
+        level: "Intermediate Low",
+        arabicTitle: "التعليم والتعلّم",
+        arabicSummary: "التعليم قيمة أساسية، ويظهر احترام المعلم والحرص على تطوير المهارات.",
+        arabicNotes: [
+          "مكانة المعلم محترمة في المجتمع.",
+          "الدروس الخصوصية شائعة في بعض الدول.",
+          "التعلّم المستمر مطلوب في بيئات العمل."
+        ],
+        media: {
+          image: { label: "صورة: فصل دراسي", url: "https://commons.wikimedia.org/wiki/File:Classroom.jpg" },
+          video: { label: "فيديو: التعليم في المجتمعات العربية", url: "https://www.youtube.com/watch?v=QmB3W9B2c5M" }
+        },
+        englishTitle: "Education & learning",
+        englishSummary: "Education is highly valued, with respect for teachers and a focus on skill-building.",
+        englishNotes: [
+          "Teachers hold respected social status.",
+          "Private tutoring is common in some places.",
+          "Lifelong learning is encouraged in work settings."
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على التعليم واحترام المعلم؟",
+          options: ["التعليم والتعلّم", "التحية والألقاب", "الملبس والاحتشام", "السفر والزيارات"],
+          answer: "التعليم والتعلّم"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "الألوان والأشكال",
+        arabicSummary: "التعرّف على الألوان والأشكال الأساسية في الأشياء اليومية.",
+        arabicNotes: [
+          "الألوان الأساسية: أحمر، أزرق، أصفر.",
+          "الأشكال الشائعة: دائرة، مربع، مثلث.",
+          "تستخدم لوصف الأشياء في الصف أو السوق."
+        ],
+        media: {
+          image: { label: "صورة: ألوان وأشكال", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f3a8.svg" },
+          video: { label: "فيديو: الألوان بالعربية", url: "https://www.youtube.com/watch?v=qzXWnSaLZkM" }
+        },
+        englishTitle: "Colors & shapes",
+        englishSummary: "Identify basic colors and shapes in everyday objects.",
+        englishNotes: [
+          "Core colors: red, blue, yellow.",
+          "Common shapes: circle, square, triangle.",
+          "Useful for describing items in class or shopping."
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على وصف الألوان والأشكال؟",
+          options: ["الألوان والأشكال", "الملبس والاحتشام", "السوق التقليدي", "التحية والألقاب"],
+          answer: "الألوان والأشكال"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "الوقت والساعة",
+        arabicSummary: "تعلّم قراءة الساعة والتعبير عن الوقت بدقة بسيطة.",
+        arabicNotes: [
+          "ساعة، ساعتان، ثلاث ساعات.",
+          "الساعة الآن الثالثة.",
+          "مفردات: صباحًا، مساءً."
+        ],
+        media: {
+          image: { label: "صورة: ساعة حائط", url: "https://commons.wikimedia.org/wiki/File:Twemoji_23f0.svg" },
+          video: { label: "فيديو: الوقت بالعربية", url: "https://www.youtube.com/watch?v=rmlS_4vgYSQ" }
+        },
+        englishTitle: "Time & clock",
+        englishSummary: "Tell time and read the clock with simple expressions.",
+        englishNotes: [
+          "Hour expressions (one, two, three hours).",
+          "Now it is three o’clock.",
+          "AM/PM vocabulary."
+        ],
+        quiz: {
+          question: "أي مفهوم يساعدك على قراءة الساعة؟",
+          options: ["الوقت والساعة", "وقت المواعيد", "الطعام والمائدة", "الضيافة"],
+          answer: "الوقت والساعة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "وسائل المواصلات",
+        arabicSummary: "تسمية وسائل النقل الأساسية وكيفية السؤال عنها.",
+        arabicNotes: [
+          "سيارة، حافلة، قطار، مترو.",
+          "أين محطة المترو؟",
+          "تذكرة ذهاب وعودة."
+        ],
+        media: {
+          image: { label: "صورة: قطار", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f68c.svg" },
+          video: { label: "فيديو: المواصلات بالعربية", url: "https://www.youtube.com/watch?v=vPSaT5lq69U" }
+        },
+        englishTitle: "Transportation",
+        englishSummary: "Name basic transportation and ask simple travel questions.",
+        englishNotes: [
+          "Car, bus, train, metro.",
+          "Where is the metro station?",
+          "Round-trip ticket."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح أسماء وسائل النقل؟",
+          options: ["وسائل المواصلات", "السوق التقليدي", "التحية والألقاب", "الطعام والمائدة"],
+          answer: "وسائل المواصلات"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "الطقس والفصول",
+        arabicSummary: "التعرّف على مفردات الطقس والفصول الأربعة.",
+        arabicNotes: [
+          "حار، بارد، ممطر، مشمس.",
+          "الربيع، الصيف، الخريف، الشتاء.",
+          "اليوم الجو حار."
+        ],
+        media: {
+          image: { label: "صورة: طقس مشمس", url: "https://commons.wikimedia.org/wiki/File:Twemoji_2600.svg" },
+          video: { label: "فيديو: الطقس بالعربية", url: "https://www.youtube.com/watch?v=Yx8aTq7GdTA" }
+        },
+        englishTitle: "Weather & seasons",
+        englishSummary: "Learn weather vocabulary and the four seasons.",
+        englishNotes: [
+          "Hot, cold, rainy, sunny.",
+          "Spring, summer, fall, winter.",
+          "Today the weather is hot."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالطقس؟",
+          options: ["الطقس والفصول", "الضيافة", "الأعياد", "السوق التقليدي"],
+          answer: "الطقس والفصول"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "التسوق والأسعار",
+        arabicSummary: "مفردات أساسية للتسوق والسؤال عن السعر.",
+        arabicNotes: [
+          "بكم هذا؟",
+          "هذا غالٍ/رخيص.",
+          "أريد هذا من فضلك."
+        ],
+        media: {
+          image: { label: "صورة: سلة تسوق", url: "https://commons.wikimedia.org/wiki/File:Twemoji2_1f6d2.svg" },
+          video: { label: "فيديو: التسوق بالعربية", url: "https://www.youtube.com/watch?v=dA0QG0YcgEw" }
+        },
+        englishTitle: "Shopping & prices",
+        englishSummary: "Basic shopping phrases and asking about prices.",
+        englishNotes: [
+          "How much is this?",
+          "This is expensive/cheap.",
+          "I want this, please."
+        ],
+        quiz: {
+          question: "أي مفهوم يساعدك في السؤال عن السعر؟",
+          options: ["التسوق والأسعار", "السوق التقليدي", "الطعام والمائدة", "وقت المواعيد"],
+          answer: "التسوق والأسعار"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "البيت والأثاث",
+        arabicSummary: "أسماء غرف البيت والأثاث الأساسي.",
+        arabicNotes: [
+          "غرفة نوم، مطبخ، حمام.",
+          "كرسي، طاولة، سرير.",
+          "هذا سرير كبير."
+        ],
+        media: {
+          image: { label: "صورة: أثاث بسيط", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f3e0.svg" },
+          video: { label: "فيديو: مفردات البيت بالعربية", url: "https://www.youtube.com/watch?v=4QXB2-l6hrU" }
+        },
+        englishTitle: "Home & furniture",
+        englishSummary: "Names for rooms and basic furniture items.",
+        englishNotes: [
+          "Bedroom, kitchen, bathroom.",
+          "Chair, table, bed.",
+          "This is a big bed."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بأسماء غرف البيت؟",
+          options: ["البيت والأثاث", "الملبس والاحتشام", "التحية والألقاب", "التعليم والتعلّم"],
+          answer: "البيت والأثاث"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice Mid",
+        arabicTitle: "الطعام في المطعم",
+        arabicSummary: "طلب الطعام وفهم العبارات الشائعة في المطعم.",
+        arabicNotes: [
+          "قائمة الطعام من فضلك.",
+          "أريد هذا الطبق.",
+          "الحساب لو سمحت."
+        ],
+        media: {
+          image: { label: "صورة: مطعم", url: "https://commons.wikimedia.org/wiki/File:Twemoji2_1f37d.svg" },
+          video: { label: "فيديو: طلب الطعام بالعربية", url: "https://www.youtube.com/watch?v=qOBQbi-DEaY" }
+        },
+        englishTitle: "Ordering food",
+        englishSummary: "Order food and use common restaurant phrases.",
+        englishNotes: [
+          "Menu please.",
+          "I want this dish.",
+          "The check, please."
+        ],
+        quiz: {
+          question: "أي مفهوم يركّز على طلب الطعام؟",
+          options: ["الطعام في المطعم", "الضيافة", "الطعام والمائدة", "السوق التقليدي"],
+          answer: "الطعام في المطعم"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الهوايات والاهتمامات",
+        arabicSummary: "التحدث عن الهوايات والأنشطة في وقت الفراغ.",
+        arabicNotes: [
+          "أحب القراءة والرياضة.",
+          "في وقت الفراغ أستمع إلى الموسيقى.",
+          "ما هوايتك؟"
+        ],
+        media: {
+          image: { label: "صورة: هوايات", url: "https://commons.wikimedia.org/wiki/File:Twemoji_26bd.svg" },
+          video: { label: "فيديو: الهوايات بالعربية", url: "https://www.youtube.com/watch?v=iImbXk3xomE" }
+        },
+        englishTitle: "Hobbies & interests",
+        englishSummary: "Talk about hobbies and free-time activities.",
+        englishNotes: [
+          "I like reading and sports.",
+          "In my free time I listen to music.",
+          "What is your hobby?"
+        ],
+        quiz: {
+          question: "أي مفهوم يساعدك على التحدث عن الهوايات؟",
+          options: ["الهوايات والاهتمامات", "التحية والألقاب", "الوقت والساعة", "الملبس والاحتشام"],
+          answer: "الهوايات والاهتمامات"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الروتين اليومي",
+        arabicSummary: "وصف الأنشطة اليومية باستخدام أفعال بسيطة.",
+        arabicNotes: [
+          "أستيقظ، أتناول الإفطار، أذهب للعمل.",
+          "أعود إلى البيت مساءً.",
+          "أدرس العربية بعد العمل."
+        ],
+        media: {
+          image: { label: "صورة: روتين يومي", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4c5.svg" },
+          video: { label: "فيديو: الروتين اليومي بالعربية", url: "https://www.youtube.com/watch?v=z1px2EXuzpM" }
+        },
+        englishTitle: "Daily routine",
+        englishSummary: "Describe daily activities using simple verbs.",
+        englishNotes: [
+          "I wake up, eat breakfast, go to work.",
+          "I return home in the evening.",
+          "I study Arabic after work."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح الروتين اليومي؟",
+          options: ["الروتين اليومي", "الوقت والساعة", "التعليم والتعلّم", "السفر والزيارات"],
+          answer: "الروتين اليومي"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الصحة والجسم",
+        arabicSummary: "التعرّف على أجزاء الجسم والتعبير عن ألم بسيط.",
+        arabicNotes: [
+          "رأس، يد، قدم، معدة.",
+          "أشعر بألم في...",
+          "أنا متعب اليوم."
+        ],
+        media: {
+          image: { label: "صورة: أجزاء الجسم", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f489.svg" },
+          video: { label: "فيديو: أجزاء الجسم بالعربية", url: "https://www.youtube.com/watch?v=b9TFi_Vitpg" }
+        },
+        englishTitle: "Health & body",
+        englishSummary: "Identify body parts and express simple pain.",
+        englishNotes: [
+          "Head, hand, foot, stomach.",
+          "I feel pain in...",
+          "I am tired today."
+        ],
+        quiz: {
+          question: "أي مفهوم يعلّمك أجزاء الجسم؟",
+          options: ["الصحة والجسم", "الطعام في المطعم", "التحية والألقاب", "البيت والأثاث"],
+          answer: "الصحة والجسم"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "المدينة والاتجاهات",
+        arabicSummary: "سؤال وإعطاء اتجاهات بسيطة في المدينة.",
+        arabicNotes: [
+          "يمين، يسار، أمام، خلف.",
+          "أين البنك؟",
+          "اذهب مستقيمًا."
+        ],
+        media: {
+          image: { label: "صورة: اتجاهات", url: "https://commons.wikimedia.org/wiki/File:Compass_rose_simple.svg" },
+          video: { label: "فيديو: الاتجاهات بالعربية", url: "https://www.youtube.com/watch?v=KiGbtt95TJI" }
+        },
+        englishTitle: "City & directions",
+        englishSummary: "Ask for and give simple directions in the city.",
+        englishNotes: [
+          "Right, left, straight, behind.",
+          "Where is the bank?",
+          "Go straight."
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على الاتجاهات؟",
+          options: ["المدينة والاتجاهات", "وسائل المواصلات", "الطقس والفصول", "التسوق والأسعار"],
+          answer: "المدينة والاتجاهات"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الاتصال الهاتفي",
+        arabicSummary: "عبارات بسيطة لإجراء مكالمات هاتفية قصيرة.",
+        arabicNotes: [
+          "مرحبًا، هل هذا...؟",
+          "من فضلك، أريد أن أتحدث مع...",
+          "سأعاود الاتصال لاحقًا."
+        ],
+        media: {
+          image: { label: "صورة: هاتف", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4de.svg" },
+          video: { label: "فيديو: مكالمة هاتفية بالعربية", url: "https://www.youtube.com/watch?v=uxkoyOv1M4w" }
+        },
+        englishTitle: "Phone calls",
+        englishSummary: "Simple phrases for short phone calls.",
+        englishNotes: [
+          "Hello, is this...?",
+          "Please, I want to speak with...",
+          "I will call back later."
+        ],
+        quiz: {
+          question: "أي مفهوم يشرح عبارات الاتصال؟",
+          options: ["الاتصال الهاتفي", "التحية والألقاب", "الروتين اليومي", "البيت والأثاث"],
+          answer: "الاتصال الهاتفي"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "المشاعر الأساسية",
+        arabicSummary: "التعبير عن المشاعر البسيطة في الحوار اليومي.",
+        arabicNotes: [
+          "أنا سعيد/حزين.",
+          "أنا قلق اليوم.",
+          "كيف حالك؟"
+        ],
+        media: {
+          image: { label: "صورة: مشاعر", url: "https://commons.wikimedia.org/wiki/File:Twemoji2_1f642.svg" },
+          video: { label: "فيديو: المشاعر بالعربية", url: "https://www.youtube.com/watch?v=HCMQ4VXRmbY" }
+        },
+        englishTitle: "Basic emotions",
+        englishSummary: "Express simple emotions in everyday conversation.",
+        englishNotes: [
+          "I am happy/sad.",
+          "I am worried today.",
+          "How are you?"
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على المشاعر؟",
+          options: ["المشاعر الأساسية", "الصحة والجسم", "الهوايات والاهتمامات", "المدينة والاتجاهات"],
+          answer: "المشاعر الأساسية"
+        }
+      },
+      {
+        category: "daily",
+        level: "Novice High",
+        arabicTitle: "الدراسة في الصف",
+        arabicSummary: "عبارات الصف الأساسية للتفاعل مع المعلم والزملاء.",
+        arabicNotes: [
+          "من فضلك، أعد الشرح.",
+          "كيف نكتب هذه الكلمة؟",
+          "هل يمكنني السؤال؟"
+        ],
+        media: {
+          image: { label: "صورة: صف دراسي", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f3eb.svg" },
+          video: { label: "فيديو: عبارات الصف بالعربية", url: "https://www.youtube.com/live/vKEKpP8Eams" }
+        },
+        englishTitle: "Classroom talk",
+        englishSummary: "Basic classroom phrases for interacting with the teacher.",
+        englishNotes: [
+          "Please repeat.",
+          "How do we write this word?",
+          "May I ask a question?"
+        ],
+        quiz: {
+          question: "أي مفهوم يركّز على عبارات الصف؟",
+          options: ["الدراسة في الصف", "التعليم والتعلّم", "البيت والأثاث", "الوقت والساعة"],
+          answer: "الدراسة في الصف"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الأدب والشعر العربي",
+        arabicSummary: "مقدمة موجزة عن الأدب والشعر العربي.",
+        arabicNotes: [
+          "التشبيه والاستعارة تُستخدم لبناء دلالات مركبة تتجاوز المعنى الحرفي.",
+          "الوزن والقافية يوجهان الإيقاع ويؤثران في تلقي النص.",
+          "القراءة النقدية تربط النص بسياقه التاريخي والثقافي."
+        ],
+        media: {
+          image: { label: "صورة: كتب وأدب", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4da.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Arabic literature & poetry",
+        englishSummary: "Read literary and poetic texts and recognize basic figurative language.",
+        englishNotes: [
+          "Simile and metaphor are common in poetry.",
+          "Meter and rhyme create rhythm.",
+          "Historical context supports comprehension."
+        ],
+        quiz: {
+          question: "أي مفهوم يركّز على الشعر والنصوص الأدبية؟",
+          options: ["الأدب والشعر العربي", "الإعلام والرأي العام", "الاقتصاد والعمل", "القانون والأعراف الاجتماعية"],
+          answer: "الأدب والشعر العربي"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Mid",
+        arabicTitle: "الإعلام والرأي العام",
+        arabicSummary: "مقدمة موجزة عن الإعلام والرأي العام.",
+        arabicNotes: [
+          "تمييز الخبر من الرأي ضروري لفهم الدلالة المقصودة.",
+          "العناوين تختصر الرسالة وتستخدم مفردات ذات أثر نفسي.",
+          "النقاش الرصين يعتمد على أدلة وسياقات متعددة."
+        ],
+        media: {
+          image: { label: "صورة: صحيفة وإعلام", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4f0.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Media & public opinion",
+        englishSummary: "Analyze news discourse and discuss perspectives with evidence.",
+        englishNotes: [
+          "Distinguish opinion from reporting.",
+          "Media and political vocabulary appears in headlines.",
+          "Discussion requires examples and support."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بتحليل الأخبار؟",
+          options: ["الإعلام والرأي العام", "الأدب والشعر العربي", "الهوية والتراث", "الاقتصاد والعمل"],
+          answer: "الإعلام والرأي العام"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "القانون والأعراف الاجتماعية",
+        arabicSummary: "مقدمة موجزة عن القانون والأعراف الاجتماعية.",
+        arabicNotes: [
+          "القانون ينظم العلاقات ويحدد المسؤوليات والحقوق.",
+          "الأعراف تفسر أحيانًا التطبيق العملي للقانون.",
+          "لغة القانون دقيقة وتتطلب فهمًا سياقيًا."
+        ],
+        media: {
+          image: { label: "صورة: ميزان العدالة", url: "https://commons.wikimedia.org/wiki/File:Scale_of_Justice.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Law & social norms",
+        englishSummary: "Understand basic legal terms and how norms shape social behavior.",
+        englishNotes: [
+          "Law regulates institutions and relationships.",
+          "Customs can shape daily behavior.",
+          "Formal language is precise and complex."
+        ],
+        quiz: {
+          question: "أي مفهوم يناقش القانون والأعراف؟",
+          options: ["القانون والأعراف الاجتماعية", "الإعلام والرأي العام", "الأدب والشعر العربي", "الاقتصاد والعمل"],
+          answer: "القانون والأعراف الاجتماعية"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الاقتصاد والعمل",
+        arabicSummary: "مقدمة موجزة عن الاقتصاد والعمل.",
+        arabicNotes: [
+          "المصطلحات الاقتصادية تشرح حركة السوق واتجاهاته.",
+          "التحليل المهني يتطلب قراءة بيانات ومؤشرات.",
+          "القرارات الاقتصادية تنعكس على فرص العمل."
+        ],
+        media: {
+          image: { label: "صورة: عمل واقتصاد", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4bc.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Economy & work",
+        englishSummary: "Use economic and workplace vocabulary to discuss professional issues.",
+        englishNotes: [
+          "Terms like salary, unemployment, investment.",
+          "Labor markets shift by sector.",
+          "Reports often rely on numbers."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالاقتصاد وسوق العمل؟",
+          options: ["الاقتصاد والعمل", "القانون والأعراف الاجتماعية", "الإعلام والرأي العام", "الهوية والتراث"],
+          answer: "الاقتصاد والعمل"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الهوية والتراث",
+        arabicSummary: "مقدمة موجزة عن الهوية والتراث.",
+        arabicNotes: [
+          "الهوية تُبنى من اللغة والذاكرة والتاريخ.",
+          "التراث يعكس الفن والعمارة والموسيقى والقيم.",
+          "الحفاظ على التراث يرتبط بالوعي الثقافي."
+        ],
+        media: {
+          image: { label: "صورة: تراث وثقافة", url: "https://commons.wikimedia.org/wiki/File:Museum_black_icon.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Identity & heritage",
+        englishSummary: "Discuss cultural identity and the role of heritage in society.",
+        englishNotes: [
+          "Identity forms through language and history.",
+          "Heritage includes art, architecture, and music.",
+          "Preservation is a social concern."
+        ],
+        quiz: {
+          question: "أي مفهوم يتحدث عن الهوية والتراث؟",
+          options: ["الهوية والتراث", "الإعلام والرأي العام", "الاقتصاد والعمل", "الأدب والشعر العربي"],
+          answer: "الهوية والتراث"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "السياسة والعلاقات الدولية",
+        arabicSummary: "مقدمة موجزة عن السياسة والعلاقات الدولية.",
+        arabicNotes: [
+          "التحالفات والمصالح تُشكّل السياسات الخارجية.",
+          "اللغة الدبلوماسية دقيقة ومحسوبة.",
+          "الأحداث الإقليمية تؤثر في القرارات."
+        ],
+        media: {
+          image: { label: "صورة: سياسة ودبلوماسية", url: "https://commons.wikimedia.org/wiki/File:Globe_icon.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Politics & international relations",
+        englishSummary: "Discuss politics and international relations with nuanced language.",
+        englishNotes: [
+          "Alliances and interests shape foreign policy.",
+          "Diplomatic language is precise.",
+          "Regional events influence decisions."
+        ],
+        quiz: {
+          question: "أي مفهوم يناقش السياسة والعلاقات الدولية؟",
+          options: ["السياسة والعلاقات الدولية", "الإعلام والرأي العام", "الاقتصاد والعمل", "القانون والأعراف الاجتماعية"],
+          answer: "السياسة والعلاقات الدولية"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الفلسفة والفكر",
+        arabicSummary: "مقدمة موجزة عن الفلسفة والفكر.",
+        arabicNotes: [
+          "الأسئلة الفلسفية تفتح باب التأمل النقدي.",
+          "المفاهيم المجردة تتطلب لغة دقيقة.",
+          "النقاش يعتمد على الحجة والمنطق."
+        ],
+        media: {
+          image: { label: "صورة: فلسفة وفكر", url: "https://commons.wikimedia.org/wiki/File:Twemoji2_1f9e0.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Philosophy & thought",
+        englishSummary: "Explore philosophical questions with analytical language.",
+        englishNotes: [
+          "Philosophical questions invite critical reflection.",
+          "Abstract concepts need precise language.",
+          "Debate relies on argument and logic."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالفلسفة والفكر؟",
+          options: ["الفلسفة والفكر", "الأدب والشعر العربي", "الهوية والتراث", "الإعلام والرأي العام"],
+          answer: "الفلسفة والفكر"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "حقوق الإنسان والمواطنة",
+        arabicSummary: "مقدمة موجزة عن حقوق الإنسان والمواطنة.",
+        arabicNotes: [
+          "الحقوق والواجبات أساس المواطنة.",
+          "اللغة الحقوقية تعتمد على مبادئ واضحة.",
+          "المشاركة المدنية تعزز المسؤولية."
+        ],
+        media: {
+          image: { label: "صورة: حقوق الإنسان", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4dc.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Human rights & citizenship",
+        englishSummary: "Discuss rights, duties, and civic responsibility.",
+        englishNotes: [
+          "Rights and duties are core to citizenship.",
+          "Rights language uses clear principles.",
+          "Civic participation builds responsibility."
+        ],
+        quiz: {
+          question: "أي مفهوم يناقش الحقوق والمواطنة؟",
+          options: ["حقوق الإنسان والمواطنة", "القانون والأعراف الاجتماعية", "الاقتصاد والعمل", "الإعلام والرأي العام"],
+          answer: "حقوق الإنسان والمواطنة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "قضايا البيئة والاستدامة",
+        arabicSummary: "مقدمة موجزة عن قضايا البيئة والاستدامة.",
+        arabicNotes: [
+          "التغير المناخي يتطلب سياسات طويلة المدى.",
+          "الاستدامة تربط الاقتصاد بالمسؤولية.",
+          "الوعي البيئي يبدأ من السلوك اليومي."
+        ],
+        media: {
+          image: { label: "صورة: البيئة والاستدامة", url: "https://commons.wikimedia.org/wiki/File:Leaf_icon.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Environment & sustainability",
+        englishSummary: "Discuss environmental issues and sustainability.",
+        englishNotes: [
+          "Climate change requires long-term policies.",
+          "Sustainability links economy to responsibility.",
+          "Awareness starts with daily behavior."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالبيئة والاستدامة؟",
+          options: ["قضايا البيئة والاستدامة", "الاقتصاد والعمل", "الإعلام والرأي العام", "الهوية والتراث"],
+          answer: "قضايا البيئة والاستدامة"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "التكنولوجيا والتحول الرقمي",
+        arabicSummary: "مقدمة موجزة عن التكنولوجيا والتحول الرقمي.",
+        arabicNotes: [
+          "التحول الرقمي يغير أنماط العمل والتعلم.",
+          "البيانات والخصوصية موضوعان أساسيان.",
+          "الابتكار يتطلب بنية تحتية ومعرفة."
+        ],
+        media: {
+          image: { label: "صورة: تقنية رقمية", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f4bb.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Technology & digital transformation",
+        englishSummary: "Discuss technology and digital change in society.",
+        englishNotes: [
+          "Digital transformation changes work and learning.",
+          "Data and privacy are key issues.",
+          "Innovation needs infrastructure and skills."
+        ],
+        quiz: {
+          question: "أي مفهوم يركز على التحول الرقمي؟",
+          options: ["التكنولوجيا والتحول الرقمي", "الاقتصاد والعمل", "الإعلام والرأي العام", "القانون والأعراف الاجتماعية"],
+          answer: "التكنولوجيا والتحول الرقمي"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الهجرة والاندماج",
+        arabicSummary: "مقدمة موجزة عن الهجرة والاندماج.",
+        arabicNotes: [
+          "الهجرة تؤثر في الهوية والسياسات.",
+          "الاندماج يتطلب لغة وتفاهمًا ثقافيًا.",
+          "التنوع يخلق فرصًا وتحديات."
+        ],
+        media: {
+          image: { label: "صورة: هجرة وتنقل", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f6c2.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Migration & integration",
+        englishSummary: "Discuss migration and integration with social perspectives.",
+        englishNotes: [
+          "Migration affects identity and policy.",
+          "Integration requires language and cultural understanding.",
+          "Diversity brings opportunities and challenges."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالهجرة والاندماج؟",
+          options: ["الهجرة والاندماج", "الهوية والتراث", "الإعلام والرأي العام", "الاقتصاد والعمل"],
+          answer: "الهجرة والاندماج"
+        }
+      },
+      {
+        category: "daily",
+        level: "Advanced Low",
+        arabicTitle: "الفن والسينما",
+        arabicSummary: "مقدمة موجزة عن الفن والسينما.",
+        arabicNotes: [
+          "الفن يعكس تحولات المجتمع وقيمه.",
+          "السينما توثق السرد البصري والذاكرة.",
+          "النقد الفني يعتمد على اللغة الوصفية والتحليل."
+        ],
+        media: {
+          image: { label: "صورة: فن وسينما", url: "https://commons.wikimedia.org/wiki/File:Twemoji_1f3a8.svg" },
+          video: { label: "فيديو: من قناة العربية كلغة أجنبية", url: "https://www.youtube.com/@arabicasaforeignlanguage6154" }
+        },
+        englishTitle: "Art & cinema",
+        englishSummary: "Discuss visual arts and cinema with interpretive language.",
+        englishNotes: [
+          "Art reflects social change.",
+          "Cinema captures visual storytelling and memory.",
+          "Criticism uses descriptive and analytical language."
+        ],
+        quiz: {
+          question: "أي مفهوم يتعلّق بالفن والسينما؟",
+          options: ["الفن والسينما", "الأدب والشعر العربي", "الهوية والتراث", "الإعلام والرأي العام"],
+          answer: "الفن والسينما"
+        }
+      }
+    ];
+
+    const grid = document.getElementById("conceptGrid");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailText = document.getElementById("detailText");
+    const detailNotes = document.getElementById("detailNotes");
+    const detailArabic = document.getElementById("detailArabic");
+    const detailMeta = document.getElementById("detailMeta");
+    const detailLinks = document.getElementById("detailLinks");
+    const detailCover = document.getElementById("detailCover");
+    const detailLevel = document.getElementById("detailLevel");
+    const searchInput = document.getElementById("search");
+    const filterGroup = document.getElementById("filterGroup");
+    const topicTicker = document.getElementById("topicTicker");
+    const topicTickerBottom = document.getElementById("topicTickerBottom");
+
+    let activeFilter = "all";
+
+    function getImageUrl(url) {
+      const isCommonsFile =
+        url.includes("commons.wikimedia.org/wiki/File:") ||
+        url.includes("commons.wikimedia.org/wiki/Image:") ||
+        url.includes("commons.m.wikimedia.org/wiki/File:") ||
+        url.includes("commons.m.wikimedia.org/wiki/Image:");
+      if (isCommonsFile) {
+        const fileName = decodeURIComponent(url.split(/File:|Image:/)[1]);
+        return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}?width=1000`;
+      }
+      return url;
+    }
+
+    function setDetail(concept) {
+      detailTitle.textContent = concept.arabicTitle;
+      detailText.textContent = concept.arabicSummary;
+      detailArabic.textContent = concept.arabicTitle;
+      detailMeta.textContent = "انقر البطاقة لقلبها إلى الترجمة الإنجليزية";
+      detailLevel.textContent = `ACTFL: ${concept.level}`;
+      const imageUrl = getImageUrl(concept.media.image.url);
+      detailCover.src = imageUrl;
+      detailCover.alt = concept.media.image.label;
+      detailCover.dataset.link = concept.media.image.link || "";
+      detailNotes.innerHTML = "";
+      concept.arabicNotes.forEach(note => {
+        const item = document.createElement("span");
+        item.textContent = note;
+        detailNotes.appendChild(item);
+      });
+
+      detailLinks.innerHTML = "";
+      if (concept.media) {
+        const imageLink = document.createElement("a");
+        imageLink.href = concept.media.image.url;
+        imageLink.target = "_blank";
+        imageLink.rel = "noreferrer";
+        imageLink.textContent = concept.media.image.label;
+        detailLinks.appendChild(imageLink);
+
+        const videoLink = document.createElement("a");
+        videoLink.href = concept.media.video.url;
+        videoLink.target = "_blank";
+        videoLink.rel = "noreferrer";
+        videoLink.textContent = concept.media.video.label;
+        detailLinks.appendChild(videoLink);
+      }
+    }
+
+    const practiceMap = {
+      "الأسرة والقرابة": {
+        vocab: [
+          { ar: "قرابة", en: "kinship" },
+          { ar: "قريب", en: "relative" },
+          { ar: "عائلة", en: "family" }
+        ],
+        phrases: [
+          { ar: "هذه عائلتي.", en: "This is my family." },
+          { ar: "أنا قريبك.", en: "I am your relative." }
+        ],
+        sentences: [
+          { ar: "أزور عائلتي كل أسبوع.", en: "I visit my family every week." },
+          { ar: "العائلة مهمة في حياتي.", en: "Family is important in my life." }
+        ]
+      },
+      "الضيافة": {
+        vocab: [
+          { ar: "ضيف", en: "guest" },
+          { ar: "كرم", en: "generosity" },
+          { ar: "قهوة", en: "coffee" }
+        ],
+        phrases: [
+          { ar: "أهلاً وسهلاً.", en: "Welcome." },
+          { ar: "تفضل القهوة.", en: "Please have coffee." }
+        ],
+        sentences: [
+          { ar: "نرحب بالضيف في البيت.", en: "We welcome the guest at home." },
+          { ar: "الضيافة قيمة مهمة.", en: "Hospitality is an important value." }
+        ]
+      },
+      "تقاليد الزواج": {
+        vocab: [
+          { ar: "زفاف", en: "wedding" },
+          { ar: "عروس", en: "bride" },
+          { ar: "عريس", en: "groom" }
+        ],
+        phrases: [
+          { ar: "مبروك الزواج.", en: "Congratulations on the wedding." },
+          { ar: "ليلة الحناء جميلة.", en: "The henna night is beautiful." }
+        ],
+        sentences: [
+          { ar: "الزفاف احتفال كبير.", en: "The wedding is a big celebration." },
+          { ar: "العائلة تشارك في الترتيبات.", en: "The family participates in the preparations." }
+        ]
+      },
+      "رمضان والصيام": {
+        vocab: [
+          { ar: "رمضان", en: "Ramadan" },
+          { ar: "صوم", en: "fasting" },
+          { ar: "إفطار", en: "iftar" }
+        ],
+        phrases: [
+          { ar: "رمضان كريم.", en: "Ramadan Kareem." },
+          { ar: "موعد الإفطار عند المغرب.", en: "Iftar is at sunset." }
+        ],
+        sentences: [
+          { ar: "أصوم من الفجر إلى المغرب.", en: "I fast from dawn to sunset." },
+          { ar: "نجتمع للإفطار.", en: "We gather for iftar." }
+        ]
+      },
+      "الأعياد": {
+        vocab: [
+          { ar: "عيد", en: "holiday" },
+          { ar: "صلاة", en: "prayer" },
+          { ar: "عيدية", en: "holiday gift (money)" }
+        ],
+        phrases: [
+          { ar: "عيد سعيد.", en: "Happy Eid." },
+          { ar: "كل عام وأنتم بخير.", en: "Wishing you well every year." }
+        ],
+        sentences: [
+          { ar: "نزور الأقارب في العيد.", en: "We visit relatives on Eid." },
+          { ar: "الأطفال يأخذون عيدية.", en: "Children receive holiday gifts." }
+        ]
+      },
+      "الدين والممارسة": {
+        vocab: [
+          { ar: "صلاة", en: "prayer" },
+          { ar: "مسجد", en: "mosque" },
+          { ar: "وضوء", en: "ablution" }
+        ],
+        phrases: [
+          { ar: "وقت الصلاة الآن.", en: "It is prayer time now." },
+          { ar: "نذهب إلى المسجد.", en: "We go to the mosque." }
+        ],
+        sentences: [
+          { ar: "الدين يؤثر في الحياة اليومية.", en: "Religion affects daily life." },
+          { ar: "أصلي خمس مرات.", en: "I pray five times." }
+        ]
+      },
+      "السوق التقليدي": {
+        vocab: [
+          { ar: "سوق", en: "market" },
+          { ar: "بائع", en: "seller" },
+          { ar: "مساومة", en: "bargaining" }
+        ],
+        phrases: [
+          { ar: "بكم هذا؟", en: "How much is this?" },
+          { ar: "هل هناك خصم؟", en: "Is there a discount?" }
+        ],
+        sentences: [
+          { ar: "السوق مكان للتفاوض.", en: "The market is a place for bargaining." },
+          { ar: "أحب شراء التوابل.", en: "I like buying spices." }
+        ]
+      },
+      "التحية والألقاب": {
+        vocab: [
+          { ar: "تحية", en: "greeting" },
+          { ar: "أستاذ", en: "teacher / Mr." },
+          { ar: "سيد", en: "Mr." }
+        ],
+        phrases: [
+          { ar: "السلام عليكم.", en: "Peace be upon you." },
+          { ar: "تشرفنا يا أستاذ.", en: "Nice to meet you, teacher." }
+        ],
+        sentences: [
+          { ar: "الألقاب تظهر الاحترام.", en: "Titles show respect." },
+          { ar: "أصافح الناس بلطف.", en: "I shake hands gently." }
+        ]
+      },
+      "الجيران والمجتمع": {
+        vocab: [
+          { ar: "جار", en: "neighbor" },
+          { ar: "مجتمع", en: "community" },
+          { ar: "مساعدة", en: "help" }
+        ],
+        phrases: [
+          { ar: "أين جارك؟", en: "Where is your neighbor?" },
+          { ar: "يساعد الجيران بعضهم.", en: "Neighbors help each other." }
+        ],
+        sentences: [
+          { ar: "العلاقة مع الجيران مهمة.", en: "The relationship with neighbors is important." },
+          { ar: "نشارك الطعام مع الجيران.", en: "We share food with neighbors." }
+        ]
+      },
+      "وقت المواعيد": {
+        vocab: [
+          { ar: "موعد", en: "appointment" },
+          { ar: "متأخر", en: "late" },
+          { ar: "رسالة", en: "message" }
+        ],
+        phrases: [
+          { ar: "سأتأخر قليلاً.", en: "I will be a little late." },
+          { ar: "أكد الموعد برسالة.", en: "Confirm the appointment with a message." }
+        ],
+        sentences: [
+          { ar: "الوقت أحيانًا مرن.", en: "Time is sometimes flexible." },
+          { ar: "أحاول الوصول في الوقت.", en: "I try to arrive on time." }
+        ]
+      },
+      "الملبس والاحتشام": {
+        vocab: [
+          { ar: "لباس", en: "clothing" },
+          { ar: "احتشام", en: "modesty" },
+          { ar: "عباءة", en: "abaya" }
+        ],
+        phrases: [
+          { ar: "لباسي محتشم.", en: "My clothing is modest." },
+          { ar: "أحب الملابس التقليدية.", en: "I like traditional clothes." }
+        ],
+        sentences: [
+          { ar: "اللباس يختلف حسب المكان.", en: "Clothing varies by place." },
+          { ar: "في المسجد نرتدي لباسًا محتشمًا.", en: "In the mosque, we wear modest clothing." }
+        ]
+      },
+      "الطعام والمائدة": {
+        vocab: [
+          { ar: "مائدة", en: "table" },
+          { ar: "طبق", en: "dish" },
+          { ar: "مشاركة", en: "sharing" }
+        ],
+        phrases: [
+          { ar: "تفضل الطعام.", en: "Please have some food." },
+          { ar: "الطعام لذيذ.", en: "The food is delicious." }
+        ],
+        sentences: [
+          { ar: "نأكل معًا على المائدة.", en: "We eat together at the table." },
+          { ar: "المشاركة تزيد القرب.", en: "Sharing increases closeness." }
+        ]
+      },
+      "المجلس والقهوة": {
+        vocab: [
+          { ar: "مجلس", en: "majlis" },
+          { ar: "قهوة", en: "coffee" },
+          { ar: "ضيافة", en: "hospitality" }
+        ],
+        phrases: [
+          { ar: "تفضل القهوة.", en: "Please have coffee." },
+          { ar: "المجلس مكان الحوار.", en: "The majlis is a place for conversation." }
+        ],
+        sentences: [
+          { ar: "نجلس في المجلس للحديث.", en: "We sit in the majlis to talk." },
+          { ar: "القهوة رمز للترحيب.", en: "Coffee is a symbol of welcome." }
+        ]
+      },
+      "التنوع الديني": {
+        vocab: [
+          { ar: "تنوع", en: "diversity" },
+          { ar: "ديانة", en: "religion" },
+          { ar: "تعايش", en: "coexistence" }
+        ],
+        phrases: [
+          { ar: "نحترم كل الأديان.", en: "We respect all religions." },
+          { ar: "التعايش مهم.", en: "Coexistence is important." }
+        ],
+        sentences: [
+          { ar: "المدينة تضم أديانًا مختلفة.", en: "The city includes different religions." },
+          { ar: "الاحترام أساس الحوار.", en: "Respect is the basis of dialogue." }
+        ]
+      },
+      "اللغة واللهجات": {
+        vocab: [
+          { ar: "فصحى", en: "Modern Standard Arabic" },
+          { ar: "لهجة", en: "dialect" },
+          { ar: "مفردات", en: "vocabulary" }
+        ],
+        phrases: [
+          { ar: "أتكلم الفصحى.", en: "I speak Standard Arabic." },
+          { ar: "هذه لهجة محلية.", en: "This is a local dialect." }
+        ],
+        sentences: [
+          { ar: "اللهجات تختلف بين البلدان.", en: "Dialects differ across countries." },
+          { ar: "الفصحى في الإعلام.", en: "Standard Arabic is used in media." }
+        ]
+      },
+      "العلاقات في مكان العمل": {
+        vocab: [
+          { ar: "زميل", en: "colleague" },
+          { ar: "مدير", en: "manager" },
+          { ar: "احترام", en: "respect" }
+        ],
+        phrases: [
+          { ar: "تشرفت بالعمل معك.", en: "Nice to work with you." },
+          { ar: "لدينا اجتماع اليوم.", en: "We have a meeting today." }
+        ],
+        sentences: [
+          { ar: "العلاقة الجيدة تسهل العمل.", en: "Good relationships make work easier." },
+          { ar: "الاحترام مهم في المكتب.", en: "Respect is important in the office." }
+        ]
+      },
+      "ليلة الحناء": {
+        vocab: [
+          { ar: "حناء", en: "henna" },
+          { ar: "زينة", en: "decoration" },
+          { ar: "أغنية", en: "song" }
+        ],
+        phrases: [
+          { ar: "ليلة الحناء ممتعة.", en: "The henna night is fun." },
+          { ar: "الحناء جميلة.", en: "The henna is beautiful." }
+        ],
+        sentences: [
+          { ar: "نرسم الحناء للعروس.", en: "We draw henna for the bride." },
+          { ar: "هناك رقص وغناء.", en: "There is dancing and singing." }
+        ]
+      },
+      "السفر والزيارات": {
+        vocab: [
+          { ar: "سفر", en: "travel" },
+          { ar: "زيارة", en: "visit" },
+          { ar: "هدية", en: "gift" }
+        ],
+        phrases: [
+          { ar: "سأزورك غدًا.", en: "I will visit you tomorrow." },
+          { ar: "أحضرت هدية.", en: "I brought a gift." }
+        ],
+        sentences: [
+          { ar: "الاتصال قبل الزيارة مهم.", en: "Calling before a visit is important." },
+          { ar: "الزيارات تقوي العلاقات.", en: "Visits strengthen relationships." }
+        ]
+      },
+      "الصدقة والعمل الخيري": {
+        vocab: [
+          { ar: "صدقة", en: "charity" },
+          { ar: "زكاة", en: "zakat" },
+          { ar: "تبرع", en: "donation" }
+        ],
+        phrases: [
+          { ar: "أعطي صدقة.", en: "I give charity." },
+          { ar: "التبرع يساعد المحتاجين.", en: "Donations help those in need." }
+        ],
+        sentences: [
+          { ar: "العمل الخيري قيمة مهمة.", en: "Charitable work is an important value." },
+          { ar: "الزكاة واجبة.", en: "Zakat is obligatory." }
+        ]
+      },
+      "الأدوار الأسرية": {
+        vocab: [
+          { ar: "دور", en: "role" },
+          { ar: "مسؤولية", en: "responsibility" },
+          { ar: "تعاون", en: "cooperation" }
+        ],
+        phrases: [
+          { ar: "نتعاون في البيت.", en: "We cooperate at home." },
+          { ar: "دوري مساعدة الأسرة.", en: "My role is to help the family." }
+        ],
+        sentences: [
+          { ar: "الأدوار تتغير مع الزمن.", en: "Roles change over time." },
+          { ar: "التعاون يقوي الأسرة.", en: "Cooperation strengthens the family." }
+        ]
+      },
+      "التعليم والتعلّم": {
+        vocab: [
+          { ar: "تعليم", en: "education" },
+          { ar: "معلم", en: "teacher" },
+          { ar: "درس", en: "lesson" }
+        ],
+        phrases: [
+          { ar: "أحب التعلم.", en: "I love learning." },
+          { ar: "المعلم محترم.", en: "The teacher is respected." }
+        ],
+        sentences: [
+          { ar: "التعليم يفتح الفرص.", en: "Education opens opportunities." },
+          { ar: "أدرس كل يوم.", en: "I study every day." }
+        ]
+      },
+      "الألوان والأشكال": {
+        vocab: [
+          { ar: "أحمر", en: "red" },
+          { ar: "أزرق", en: "blue" },
+          { ar: "دائرة", en: "circle" }
+        ],
+        phrases: [
+          { ar: "هذا لون أحمر.", en: "This is a red color." },
+          { ar: "الشكل دائرة.", en: "The shape is a circle." }
+        ],
+        sentences: [
+          { ar: "الألوان جميلة.", en: "The colors are beautiful." },
+          { ar: "أرى مربعات ومثلثات.", en: "I see squares and triangles." }
+        ]
+      },
+      "الوقت والساعة": {
+        vocab: [
+          { ar: "ساعة", en: "clock / hour" },
+          { ar: "دقيقة", en: "minute" },
+          { ar: "صباح", en: "morning" }
+        ],
+        phrases: [
+          { ar: "الساعة الآن الثالثة.", en: "It is three o'clock now." },
+          { ar: "بعد عشر دقائق.", en: "After ten minutes." }
+        ],
+        sentences: [
+          { ar: "أستيقظ صباحًا.", en: "I wake up in the morning." },
+          { ar: "نلتقي في السادسة.", en: "We meet at six." }
+        ]
+      },
+      "وسائل المواصلات": {
+        vocab: [
+          { ar: "حافلة", en: "bus" },
+          { ar: "مترو", en: "metro" },
+          { ar: "تذكرة", en: "ticket" }
+        ],
+        phrases: [
+          { ar: "أين محطة المترو؟", en: "Where is the metro station?" },
+          { ar: "أريد تذكرة.", en: "I want a ticket." }
+        ],
+        sentences: [
+          { ar: "أستخدم الحافلة كل يوم.", en: "I use the bus every day." },
+          { ar: "المترو سريع.", en: "The metro is fast." }
+        ]
+      },
+      "الطقس والفصول": {
+        vocab: [
+          { ar: "طقس", en: "weather" },
+          { ar: "شتاء", en: "winter" },
+          { ar: "مشمس", en: "sunny" }
+        ],
+        phrases: [
+          { ar: "الجو حار.", en: "The weather is hot." },
+          { ar: "اليوم مشمس.", en: "Today is sunny." }
+        ],
+        sentences: [
+          { ar: "أفضل الربيع.", en: "I prefer spring." },
+          { ar: "الطقس يتغير.", en: "The weather changes." }
+        ]
+      },
+      "التسوق والأسعار": {
+        vocab: [
+          { ar: "سعر", en: "price" },
+          { ar: "متجر", en: "store" },
+          { ar: "رخيص", en: "cheap" }
+        ],
+        phrases: [
+          { ar: "بكم هذا؟", en: "How much is this?" },
+          { ar: "هذا رخيص.", en: "This is cheap." }
+        ],
+        sentences: [
+          { ar: "أذهب للتسوق أسبوعيًا.", en: "I go shopping weekly." },
+          { ar: "أقارن الأسعار.", en: "I compare prices." }
+        ]
+      },
+      "البيت والأثاث": {
+        vocab: [
+          { ar: "بيت", en: "house" },
+          { ar: "غرفة", en: "room" },
+          { ar: "كرسي", en: "chair" }
+        ],
+        phrases: [
+          { ar: "هذه غرفة النوم.", en: "This is the bedroom." },
+          { ar: "أريد كرسيًا.", en: "I want a chair." }
+        ],
+        sentences: [
+          { ar: "بيتي صغير.", en: "My house is small." },
+          { ar: "الأثاث جديد.", en: "The furniture is new." }
+        ]
+      },
+      "الطعام في المطعم": {
+        vocab: [
+          { ar: "قائمة", en: "menu" },
+          { ar: "طبق", en: "dish" },
+          { ar: "حساب", en: "bill" }
+        ],
+        phrases: [
+          { ar: "قائمة الطعام من فضلك.", en: "Menu please." },
+          { ar: "الحساب لو سمحت.", en: "The bill, please." }
+        ],
+        sentences: [
+          { ar: "أطلب طبقًا رئيسيًا.", en: "I order a main dish." },
+          { ar: "المطعم مزدحم.", en: "The restaurant is crowded." }
+        ]
+      },
+      "الهوايات والاهتمامات": {
+        vocab: [
+          { ar: "هواية", en: "hobby" },
+          { ar: "قراءة", en: "reading" },
+          { ar: "رياضة", en: "sport" }
+        ],
+        phrases: [
+          { ar: "هوايتي القراءة.", en: "My hobby is reading." },
+          { ar: "أحب كرة القدم.", en: "I like football." }
+        ],
+        sentences: [
+          { ar: "أمارس الرياضة مساءً.", en: "I exercise in the evening." },
+          { ar: "الهوايات ممتعة.", en: "Hobbies are fun." }
+        ]
+      },
+      "الروتين اليومي": {
+        vocab: [
+          { ar: "أستيقظ", en: "I wake up" },
+          { ar: "عمل", en: "work" },
+          { ar: "أدرس", en: "I study" }
+        ],
+        phrases: [
+          { ar: "أستيقظ مبكرًا.", en: "I wake up early." },
+          { ar: "أذهب للعمل.", en: "I go to work." }
+        ],
+        sentences: [
+          { ar: "روتيني بسيط.", en: "My routine is simple." },
+          { ar: "أدرس العربية بعد الظهر.", en: "I study Arabic in the afternoon." }
+        ]
+      },
+      "الصحة والجسم": {
+        vocab: [
+          { ar: "صحة", en: "health" },
+          { ar: "رأس", en: "head" },
+          { ar: "معدة", en: "stomach" }
+        ],
+        phrases: [
+          { ar: "أشعر بألم.", en: "I feel pain." },
+          { ar: "أنا متعب.", en: "I am tired." }
+        ],
+        sentences: [
+          { ar: "أحتاج إلى راحة.", en: "I need rest." },
+          { ar: "صحتي جيدة اليوم.", en: "My health is good today." }
+        ]
+      },
+      "المدينة والاتجاهات": {
+        vocab: [
+          { ar: "شارع", en: "street" },
+          { ar: "يمين", en: "right" },
+          { ar: "يسار", en: "left" }
+        ],
+        phrases: [
+          { ar: "أين البنك؟", en: "Where is the bank?" },
+          { ar: "اذهب يمينًا.", en: "Go right." }
+        ],
+        sentences: [
+          { ar: "المدرسة قرب المسجد.", en: "The school is near the mosque." },
+          { ar: "المطعم أمامك.", en: "The restaurant is in front of you." }
+        ]
+      },
+      "الاتصال الهاتفي": {
+        vocab: [
+          { ar: "هاتف", en: "phone" },
+          { ar: "رقم", en: "number" },
+          { ar: "رسالة", en: "message" }
+        ],
+        phrases: [
+          { ar: "ألو، من معي؟", en: "Hello, who is this?" },
+          { ar: "سأتصل لاحقًا.", en: "I will call later." }
+        ],
+        sentences: [
+          { ar: "اتصلت بصديقي.", en: "I called my friend." },
+          { ar: "الرقم غير صحيح.", en: "The number is incorrect." }
+        ]
+      },
+      "المشاعر الأساسية": {
+        vocab: [
+          { ar: "سعيد", en: "happy" },
+          { ar: "حزين", en: "sad" },
+          { ar: "قلق", en: "worried" }
+        ],
+        phrases: [
+          { ar: "أنا سعيد اليوم.", en: "I am happy today." },
+          { ar: "أنا قلق قليلاً.", en: "I am a little worried." }
+        ],
+        sentences: [
+          { ar: "مشاعري تتغير.", en: "My feelings change." },
+          { ar: "أنا مرتاح الآن.", en: "I am relaxed now." }
+        ]
+      },
+      "الدراسة في الصف": {
+        vocab: [
+          { ar: "صف", en: "classroom" },
+          { ar: "سؤال", en: "question" },
+          { ar: "واجب", en: "homework" }
+        ],
+        phrases: [
+          { ar: "هل يمكنني السؤال؟", en: "May I ask a question?" },
+          { ar: "أعد الشرح من فضلك.", en: "Please repeat the explanation." }
+        ],
+        sentences: [
+          { ar: "أكتب في الدفتر.", en: "I write in the notebook." },
+          { ar: "لدينا واجب اليوم.", en: "We have homework today." }
+        ]
+      },
+      "الأدب والشعر العربي": {
+        vocab: [
+          { ar: "شعر", en: "poetry" },
+          { ar: "قصة", en: "story" },
+          { ar: "استعارة", en: "metaphor" }
+        ],
+        phrases: [
+          { ar: "هذا بيت شعر.", en: "This is a verse of poetry." },
+          { ar: "أقرأ قصة قصيرة.", en: "I read a short story." }
+        ],
+        sentences: [
+          { ar: "أحب الأدب العربي.", en: "I love Arabic literature." },
+          { ar: "الشعر فيه صور جميلة.", en: "Poetry has beautiful imagery." }
+        ]
+      },
+      "الإعلام والرأي العام": {
+        vocab: [
+          { ar: "خبر", en: "news" },
+          { ar: "رأي", en: "opinion" },
+          { ar: "عنوان", en: "headline" }
+        ],
+        phrases: [
+          { ar: "قرأت الخبر.", en: "I read the news." },
+          { ar: "هذا رأيي.", en: "This is my opinion." }
+        ],
+        sentences: [
+          { ar: "وسائل الإعلام تؤثر في الناس.", en: "Media influences people." },
+          { ar: "نناقش الأخبار في الصف.", en: "We discuss the news in class." }
+        ]
+      },
+      "القانون والأعراف الاجتماعية": {
+        vocab: [
+          { ar: "قانون", en: "law" },
+          { ar: "عرف", en: "custom" },
+          { ar: "محكمة", en: "court" }
+        ],
+        phrases: [
+          { ar: "القانون يحمي الحقوق.", en: "The law protects rights." },
+          { ar: "هذا عرف اجتماعي.", en: "This is a social custom." }
+        ],
+        sentences: [
+          { ar: "الأعراف تختلف بين المجتمعات.", en: "Customs differ between societies." },
+          { ar: "القانون ينظم الحياة.", en: "The law organizes life." }
+        ]
+      },
+      "الاقتصاد والعمل": {
+        vocab: [
+          { ar: "اقتصاد", en: "economy" },
+          { ar: "راتب", en: "salary" },
+          { ar: "وظيفة", en: "job" }
+        ],
+        phrases: [
+          { ar: "أبحث عن وظيفة.", en: "I am looking for a job." },
+          { ar: "الرواتب تختلف.", en: "Salaries differ." }
+        ],
+        sentences: [
+          { ar: "الاقتصاد يؤثر في العمل.", en: "The economy affects work." },
+          { ar: "أعمل في شركة.", en: "I work in a company." }
+        ]
+      },
+      "الهوية والتراث": {
+        vocab: [
+          { ar: "هوية", en: "identity" },
+          { ar: "تراث", en: "heritage" },
+          { ar: "تقليد", en: "tradition" }
+        ],
+        phrases: [
+          { ar: "التراث مهم.", en: "Heritage is important." },
+          { ar: "أفتخر بهويتي.", en: "I am proud of my identity." }
+        ],
+        sentences: [
+          { ar: "نحافظ على التراث.", en: "We preserve heritage." },
+          { ar: "الهوية جزء من الثقافة.", en: "Identity is part of culture." }
+        ]
+      },
+      "السياسة والعلاقات الدولية": {
+        vocab: [
+          { ar: "سياسة", en: "politics" },
+          { ar: "دبلوماسية", en: "diplomacy" },
+          { ar: "تحالف", en: "alliance" }
+        ],
+        phrases: [
+          { ar: "السياسة الخارجية مهمة.", en: "Foreign policy is important." },
+          { ar: "العلاقات الدولية معقدة.", en: "International relations are complex." }
+        ],
+        sentences: [
+          { ar: "الدبلوماسية تبني الثقة.", en: "Diplomacy builds trust." },
+          { ar: "الأحداث الإقليمية تؤثر في القرارات.", en: "Regional events affect decisions." }
+        ]
+      },
+      "الفلسفة والفكر": {
+        vocab: [
+          { ar: "فلسفة", en: "philosophy" },
+          { ar: "منطق", en: "logic" },
+          { ar: "حجة", en: "argument" }
+        ],
+        phrases: [
+          { ar: "ما معنى الحقيقة؟", en: "What is the meaning of truth?" },
+          { ar: "لنناقش الفكرة.", en: "Let’s discuss the idea." }
+        ],
+        sentences: [
+          { ar: "النقاش الفلسفي يحتاج دقة.", en: "Philosophical debate needs precision." },
+          { ar: "الحجة القوية تقنع المستمع.", en: "A strong argument convinces the listener." }
+        ]
+      },
+      "حقوق الإنسان والمواطنة": {
+        vocab: [
+          { ar: "حق", en: "right" },
+          { ar: "واجب", en: "duty" },
+          { ar: "مواطنة", en: "citizenship" }
+        ],
+        phrases: [
+          { ar: "لكل إنسان حقوق.", en: "Every person has rights." },
+          { ar: "المواطنة مسؤولية.", en: "Citizenship is a responsibility." }
+        ],
+        sentences: [
+          { ar: "نحترم حقوق الآخرين.", en: "We respect others’ rights." },
+          { ar: "المشاركة المدنية تقوي المجتمع.", en: "Civic participation strengthens society." }
+        ]
+      },
+      "قضايا البيئة والاستدامة": {
+        vocab: [
+          { ar: "بيئة", en: "environment" },
+          { ar: "استدامة", en: "sustainability" },
+          { ar: "تلوث", en: "pollution" }
+        ],
+        phrases: [
+          { ar: "نحمي البيئة.", en: "We protect the environment." },
+          { ar: "التلوث مشكلة عالمية.", en: "Pollution is a global problem." }
+        ],
+        sentences: [
+          { ar: "الاستدامة تحتاج تخطيطًا.", en: "Sustainability needs planning." },
+          { ar: "نقلل استهلاك الطاقة.", en: "We reduce energy use." }
+        ]
+      },
+      "التكنولوجيا والتحول الرقمي": {
+        vocab: [
+          { ar: "تقنية", en: "technology" },
+          { ar: "رقمي", en: "digital" },
+          { ar: "بيانات", en: "data" }
+        ],
+        phrases: [
+          { ar: "العالم يتغير بسرعة.", en: "The world is changing quickly." },
+          { ar: "الأمن الرقمي مهم.", en: "Digital security is important." }
+        ],
+        sentences: [
+          { ar: "التحول الرقمي يغير العمل.", en: "Digital transformation changes work." },
+          { ar: "نستخدم البيانات لاتخاذ القرار.", en: "We use data to make decisions." }
+        ]
+      },
+      "الهجرة والاندماج": {
+        vocab: [
+          { ar: "هجرة", en: "migration" },
+          { ar: "اندماج", en: "integration" },
+          { ar: "تنوع", en: "diversity" }
+        ],
+        phrases: [
+          { ar: "الهجرة واقع عالمي.", en: "Migration is a global reality." },
+          { ar: "الاندماج يحتاج لغة.", en: "Integration needs language." }
+        ],
+        sentences: [
+          { ar: "التنوع يثري المجتمع.", en: "Diversity enriches society." },
+          { ar: "السياسات تؤثر في الاندماج.", en: "Policies affect integration." }
+        ]
+      },
+      "الفن والسينما": {
+        vocab: [
+          { ar: "فن", en: "art" },
+          { ar: "سينما", en: "cinema" },
+          { ar: "مشهد", en: "scene" }
+        ],
+        phrases: [
+          { ar: "أحب الفن.", en: "I love art." },
+          { ar: "هذا فيلم رائع.", en: "This is a great film." }
+        ],
+        sentences: [
+          { ar: "السينما تعكس الواقع.", en: "Cinema reflects reality." },
+          { ar: "النقد الفني يشرح المعنى.", en: "Art criticism explains meaning." }
+        ]
+      }
+    };
+
+    const defaultPractice = {
+      vocab: [
+        { ar: "كلمة", en: "word" },
+        { ar: "تعبير", en: "expression" },
+        { ar: "جملة", en: "sentence" }
+      ],
+      phrases: [
+        { ar: "من فضلك.", en: "Please." },
+        { ar: "شكرًا.", en: "Thank you." }
+      ],
+      sentences: [
+        { ar: "أتعلم العربية.", en: "I am learning Arabic." },
+        { ar: "هذا مثال بسيط.", en: "This is a simple example." }
+      ]
+    };
+
+    function getPractice(concept) {
+      if (concept.practice) return concept.practice;
+      return practiceMap[concept.arabicTitle] || defaultPractice;
+    }
+
+    const advancedLongText = {
+      "الأدب والشعر العربي": "يمكّن الأدب والشعر العربي المتعلم من الدخول إلى طبقات أعمق من المعنى، حيث تتداخل الصورة البلاغية مع التجربة الإنسانية والسياق التاريخي. في هذا المستوى يناقش القارئ أثر الوزن والإيقاع في بناء الدلالة، ويتتبع انتقال المعنى بين السرد والوصف والحوار، مع ربط النص بظروفه الثقافية والاجتماعية لفهم المقصود الضمني لا الظاهر فقط.",
+      "الإعلام والرأي العام": "يركّز هذا المحور على تحليل الخطاب الإعلامي بوصفه مساحة لصناعة الرأي العام، حيث تُقدَّم المعلومات ضمن أطر لغوية وتعبيرية تؤثر في تلقي الجمهور. يتعلم الدارس تتبع بنية الخبر، ورصد اللغة الإيحائية، وموازنة المصادر، ثم بناء موقف مدعوم بالأدلة مع إدراك الفروق بين التفسير والتحليل والدعاية.",
+      "القانون والأعراف الاجتماعية": "يبحث هذا الموضوع في العلاقة بين القانون بوصفه إطارًا رسميًا منظمًا، وبين الأعراف التي تشكل السلوك الاجتماعي اليومي. يناقش المتعلم كيف تُترجم القواعد القانونية إلى ممارسات واقعية، وكيف يمكن للأعراف أن تدعم القانون أو تتجاوزه، مع التركيز على اللغة القانونية الدقيقة وأساليب تفسير النصوص.",
+      "الاقتصاد والعمل": "يتناول هذا المحور مفاهيم الاقتصاد وسوق العمل من زاوية تحليلية، حيث تُناقَش علاقات العرض والطلب وتأثير السياسات على فرص العمل. يركز المتعلم على قراءة التقارير وفهم دلالات الأرقام والمؤشرات، ثم صياغة موقف واضح حول قضايا مثل البطالة، والاستثمار، وتحوّلات القطاعات المهنية.",
+      "الهوية والتراث": "يناقش هذا الموضوع الهوية بوصفها بناءً اجتماعيًا يتشكل عبر اللغة والتاريخ والتجربة المشتركة، ويحلل دور التراث في حفظ الذاكرة الجماعية. يتعلم الدارس الربط بين الممارسات الثقافية والتحولات الحديثة، وكيف تؤثر العولمة والهجرة في إعادة تعريف الانتماء والمعنى الثقافي.",
+      "التنوع الديني": "يعالج هذا النص طبيعة التعدد الديني بوصفه ظاهرة تاريخية وثقافية تشكّل الذاكرة المشتركة للمنطقة. يناقش المتعلم كيف تتجاور الممارسات والطقوس المختلفة داخل الفضاء الاجتماعي، وكيف يؤثر ذلك في الخطاب العام، مع التركيز على لغة الاحترام والحوار التي تحافظ على التعايش وتدير الاختلاف.",
+      "العلاقات في مكان العمل": "يستكشف هذا المحور ديناميكيات العلاقات المهنية في بيئات العمل العربية، حيث تتقاطع القيم الاجتماعية مع متطلبات المؤسسة. يتعلّم الدارس كيف تُبنى الثقة تدريجيًا عبر التواصل، وكيف تؤثر المجاملة واللغة غير المباشرة في إدارة الخلافات وصنع القرار، مع مراعاة السياقات الرسمية وغير الرسمية.",
+      "السياسة والعلاقات الدولية": "يتناول هذا الموضوع الخطاب السياسي بوصفه تفاعلاً بين المصالح والهوية، مع تحليل دور اللغة الدبلوماسية في بناء التحالفات وإدارة الأزمات. يناقش الدارس كيف تُصاغ البيانات الرسمية، وكيف تُستخدم المفردات بدقة لتوجيه الرأي العام وتحديد الأولويات الاستراتيجية.",
+      "الفلسفة والفكر": "يركّز هذا النص على بناء التفكير النقدي عبر مفاهيم فلسفية تتطلب ربط الفكرة بالحجة والسياق. يتدرّب المتعلم على صياغة أسئلة عميقة، ومقارنة المواقف، وتحليل المفاهيم المجردة بلغة واضحة ومترابطة.",
+      "حقوق الإنسان والمواطنة": "يعالج هذا المحور مفهوم المواطنة بوصفه علاقة متبادلة بين الفرد والمجتمع، حيث تُحدَّد الحقوق والواجبات ضمن إطار قانوني وأخلاقي. يناقش الدارس كيف تتحول المبادئ إلى ممارسات، وكيف تؤثر المشاركة المدنية في تعزيز العدالة والمسؤولية.",
+      "قضايا البيئة والاستدامة": "يناقش هذا الموضوع التحديات البيئية بوصفها قضايا مترابطة تتطلب حلولًا طويلة المدى. يتعلّم الدارس تحليل أثر التغير المناخي والسياسات البيئية، وربط الاستدامة بالسلوك الفردي والقرار المؤسسي ضمن خطاب علمي واضح.",
+      "التكنولوجيا والتحول الرقمي": "يرصد هذا النص تحولات المجتمع في عصر الرقمنة، حيث تؤثر التكنولوجيا في أنماط التواصل والعمل والتعلم. يناقش الدارس قضايا الخصوصية والأمن، ويحلّل كيف تعيد البيانات والابتكار تشكيل الاقتصاد والثقافة.",
+      "الهجرة والاندماج": "يتناول هذا المحور الهجرة باعتبارها ظاهرة اجتماعية وسياسية معقدة، تربط بين التجربة الفردية والتحولات الجماعية. يناقش الدارس سياسات الاندماج ودور اللغة والثقافة في بناء الانتماء، مع التركيز على إدارة التنوع وتجاوز التوترات.",
+      "الفن والسينما": "يركّز هذا الموضوع على قراءة الصورة بوصفها خطابًا ثقافيًا، حيث تتفاعل عناصر الفن والسينما لتكوين معنى يتجاوز المشهد المباشر. يتعلم الدارس تحليل الرموز البصرية، وربطها بسياقها الاجتماعي، واستنتاج الدلالة الفنية عبر وصف دقيق وحجج مترابطة."
+    };
+
+    function renderGrid() {
+      const term = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = "";
+      const levelRank = {
+        "Novice Mid": 0,
+        "Novice High": 1,
+        "Intermediate Low": 2,
+        "Intermediate Mid": 3,
+        "Intermediate High": 4,
+        "Advanced Low": 5,
+        "Advanced Mid": 6,
+        "Advanced High": 7
+      };
+      const filtered = concepts.filter(concept => {
+        const inCategory = activeFilter === "all" || concept.category === activeFilter;
+        const inSearch =
+          concept.arabicTitle.toLowerCase().includes(term) ||
+          concept.arabicSummary.toLowerCase().includes(term) ||
+          concept.arabicNotes.some(note => note.toLowerCase().includes(term));
+        return inCategory && inSearch;
+      }).sort((a, b) => {
+        const rankDiff = (levelRank[a.level] ?? 99) - (levelRank[b.level] ?? 99);
+        if (rankDiff !== 0) return rankDiff;
+        return a.arabicTitle.localeCompare(b.arabicTitle, "ar");
+      });
+
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.textContent = "لا توجد نتائج. جرّب كلمة أخرى.";
+        empty.className = "meta";
+        grid.appendChild(empty);
+        return;
+      }
+
+      const majorLevel = level => {
+        if (level.startsWith("Novice")) return "Novice";
+        if (level.startsWith("Intermediate")) return "Intermediate";
+        if (level.startsWith("Advanced")) return "Advanced";
+        return "Other";
+      };
+
+      filtered.forEach((concept, index) => {
+        const currentMajor = majorLevel(concept.level);
+        const prevMajor = index > 0 ? majorLevel(filtered[index - 1].level) : null;
+        if (prevMajor !== currentMajor) {
+          const separator = document.createElement("div");
+          separator.className = "level-separator";
+          separator.innerHTML = `<span>${currentMajor}</span>`;
+          grid.appendChild(separator);
+        }
+        const card = document.createElement("div");
+        card.className = "card fade-in";
+        card.style.animationDelay = `${index * 0.05}s`;
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-pressed", "false");
+        const coverUrl = getImageUrl(concept.media.image.url);
+        card.innerHTML = `
+          <img class="cover" src="${coverUrl}" alt="${concept.media.image.label}" loading="lazy" data-link="${concept.media.image.link || ""}" />
+          <div class="badge-row">
+            <span class="badge">${concept.category === "family" ? "الأسرة" : concept.category === "celebrations" ? "الاحتفالات" : concept.category === "faith" ? "الإيمان" : "الحياة اليومية"}</span>
+            <span class="badge level">ACTFL: ${concept.level}</span>
+          </div>
+          <h3>${concept.arabicTitle}</h3>
+          <p>${concept.arabicSummary}</p>
+          <div class="arabic">${concept.arabicTitle}</div>
+        `;
+        let flipped = false;
+        const toggleCard = event => {
+          const interactive = event.target.closest("a, button");
+          if (interactive && interactive !== card) return;
+          flipped = !flipped;
+          card.setAttribute("aria-pressed", flipped ? "true" : "false");
+          if (flipped) {
+            const practice = getPractice(concept);
+            const isAdvanced = concept.level.startsWith("Advanced");
+            if (isAdvanced) {
+              card.innerHTML = `
+                <img class="cover" src="${coverUrl}" alt="${concept.media.image.label}" loading="lazy" data-link="${concept.media.image.link || ""}" />
+                <div class="badge-row">
+                  <span class="badge">العربية</span>
+                  <span class="badge level">ACTFL: ${concept.level}</span>
+                </div>
+                <h3>${concept.arabicTitle}</h3>
+                <p>${advancedLongText[concept.arabicTitle] || concept.arabicSummary}</p>
+                <div class="meta">${concept.arabicNotes.join(" • ")}</div>
+                <a href="${concept.media.video.url}" target="_blank" rel="noreferrer">${concept.media.video.label}</a>
+                <div class="practice-block">
+                  <div class="meta">تدريب</div>
+                  <div class="meta">مفردات</div>
+                  <ul>
+                    ${practice.vocab.map(item => `<li>${item.ar}</li>`).join("")}
+                  </ul>
+                  <div class="meta">تعبيرات</div>
+                  <ul>
+                    ${practice.phrases.map(item => `<li>${item.ar}</li>`).join("")}
+                  </ul>
+                  <div class="meta">جمل قصيرة</div>
+                  <ul>
+                    ${practice.sentences.map(item => `<li>${item.ar}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="quiz-block">
+                  <div class="meta">اختبار سريع</div>
+                  <div>${concept.quiz.question}</div>
+                  <div class="quiz-options">
+                    ${concept.quiz.options.map(option => `
+                      <button type="button" data-answer="${option === concept.quiz.answer ? "true" : "false"}">${option}</button>
+                    `).join("")}
+                  </div>
+                  <div class="meta quiz-feedback"></div>
+                </div>
+              `;
+            } else {
+              card.innerHTML = `
+                <img class="cover" src="${coverUrl}" alt="${concept.media.image.label}" loading="lazy" data-link="${concept.media.image.link || ""}" />
+                <div class="badge-row">
+                  <span class="badge english">English</span>
+                  <span class="badge level english">ACTFL: ${concept.level}</span>
+                </div>
+                <h3 class="english">${concept.englishTitle}</h3>
+                <p class="english">${concept.englishSummary}</p>
+                <div class="meta english">${concept.englishNotes.join(" • ")}</div>
+                <a class="english" href="${concept.media.video.url}" target="_blank" rel="noreferrer">${concept.media.video.label}</a>
+                <div class="practice-block english">
+                  <div class="meta">Practice</div>
+                  <div class="meta">Vocabulary</div>
+                  <ul>
+                    ${practice.vocab.map(item => `<li>${item.ar} — ${item.en}</li>`).join("")}
+                  </ul>
+                  <div class="meta">Phrases</div>
+                  <ul>
+                    ${practice.phrases.map(item => `<li>${item.ar} — ${item.en}</li>`).join("")}
+                  </ul>
+                  <div class="meta">Short sentences</div>
+                  <ul>
+                    ${practice.sentences.map(item => `<li>${item.ar} — ${item.en}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="quiz-block english">
+                  <div class="meta">اختبار سريع</div>
+                  <div>${concept.quiz.question}</div>
+                  <div class="quiz-options">
+                    ${concept.quiz.options.map(option => `
+                      <button type="button" data-answer="${option === concept.quiz.answer ? "true" : "false"}">${option}</button>
+                    `).join("")}
+                  </div>
+                  <div class="meta quiz-feedback"></div>
+                </div>
+              `;
+            }
+            card.querySelectorAll(".quiz-options button").forEach(button => {
+              button.addEventListener("click", () => {
+                const isCorrect = button.dataset.answer === "true";
+                card.querySelectorAll(".quiz-options button").forEach(btn => btn.classList.remove("correct", "wrong"));
+                button.classList.add(isCorrect ? "correct" : "wrong");
+                const feedback = card.querySelector(".quiz-feedback");
+                feedback.textContent = isCorrect ? "إجابة صحيحة" : "حاول مرة أخرى";
+                feedback.classList.remove("correct", "wrong");
+                feedback.classList.add(isCorrect ? "correct" : "wrong");
+              });
+            });
+          } else {
+            card.innerHTML = `
+              <img class="cover" src="${coverUrl}" alt="${concept.media.image.label}" loading="lazy" data-link="${concept.media.image.link || ""}" />
+              <div class="badge-row">
+                <span class="badge">${concept.category === "family" ? "الأسرة" : concept.category === "celebrations" ? "الاحتفالات" : concept.category === "faith" ? "الإيمان" : "الحياة اليومية"}</span>
+                <span class="badge level">ACTFL: ${concept.level}</span>
+              </div>
+              <h3>${concept.arabicTitle}</h3>
+              <p>${concept.arabicSummary}</p>
+              <div class="arabic">${concept.arabicTitle}</div>
+            `;
+          }
+          setDetail(concept);
+        };
+        card.addEventListener("click", toggleCard);
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleCard(event);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    filterGroup.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      filterGroup.querySelectorAll(".chip").forEach(chip => chip.setAttribute("aria-pressed", "false"));
+      button.setAttribute("aria-pressed", "true");
+      activeFilter = button.dataset.filter;
+      renderGrid();
+    });
+
+    searchInput.addEventListener("input", renderGrid);
+    renderGrid();
+    setDetail(concepts[0]);
+    document.addEventListener("click", event => {
+      const img = event.target.closest("img.cover, img.detail-cover");
+      if (!img) return;
+      const link = img.dataset.link;
+      if (link) {
+        window.open(link, "_blank", "noopener");
+      }
+    });
+
+    const majorLevelLabel = level => {
+      if (level.startsWith("Novice")) return "Novice";
+      if (level.startsWith("Intermediate")) return "Intermediate";
+      if (level.startsWith("Advanced")) return "Advanced";
+      return "Other";
+    };
+    const grouped = concepts.reduce((acc, concept) => {
+      const key = majorLevelLabel(concept.level);
+      if (!acc[key]) acc[key] = [];
+      acc[key].push(concept.arabicTitle);
+      return acc;
+    }, {});
+    const tickerItems = [
+      "Novice",
+      ...(grouped.Novice || []),
+      "Intermediate",
+      ...(grouped.Intermediate || []),
+      "Advanced",
+      ...(grouped.Advanced || [])
+    ];
+    const baseHtml = tickerItems
+      .map(item => `<span class="item">${item}</span><span class="dot"></span>`)
+      .join("");
+    const buildTicker = (el, html) => {
+      if (!el) return;
+      el.innerHTML = html;
+      const singleWidth = el.scrollWidth;
+      while (el.scrollWidth < el.parentElement.clientWidth * 2) {
+        el.insertAdjacentHTML("beforeend", html);
+      }
+      el.insertAdjacentHTML("beforeend", html);
+      el.style.setProperty("--ticker-shift", `${singleWidth}px`);
+    };
+    const ensureTickerFilled = () => {
+      buildTicker(topicTicker, baseHtml);
+      const intermediateItems = ["Intermediate", ...(grouped.Intermediate || [])];
+      const intermediateHtml = intermediateItems
+        .map(item => `<span class="item">${item}</span><span class="dot"></span>`)
+        .join("");
+      buildTicker(topicTickerBottom, intermediateHtml);
+    };
+    ensureTickerFilled();
+    window.addEventListener("resize", ensureTickerFilled);
+  </script>
+</body>
+</html>
